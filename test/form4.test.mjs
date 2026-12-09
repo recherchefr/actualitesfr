@@ -149,6 +149,19 @@ test('Index quotidien EDGAR réel : Form 4 dédoublonnés, types à plusieurs mo
   assert.throws(() => submissionURL('edgar/data/1/../../etc/passwd'));
 });
 
+test('Index EDGAR réel du 4 déc. 2026 : en-tête sur deux lignes, dépôts dédoublonnés', () => {
+  // Régression : l'en-tête « Form Type … CIK » puis « Date Filed  File Name » faisait rejeter tout l'index.
+  const rows = parseFormIndex(fixture('index-form-20261204-extrait.idx'));
+  assert.deepEqual(rows.map(r => r.accession), ['0001836988-26-000033', '0001225208-26-009460', '0001140361-26-046917', '0001104659-26-134843']);
+  const aes = rows.find(r => r.accession === '0001140361-26-046917');
+  assert.equal(aes.form, '4');
+  assert.equal(aes.dateFiled, '2026-12-04');
+  assert.deepEqual(aes.filers.map(f => f.name).sort(), ['AES CORP', 'ANDERSON GERARD M']);
+  assert.equal(rows.find(r => r.form === '4/A').filers.length, 2);
+  assert.equal(parseFormIndex(fixture('index-form-20261204-extrait.idx'), { forms: new Set(['144']) }).length, 1);
+  assert.throws(() => parseFormIndex('Form Type   Company Name   CIK\n      Date Filed  File Name\npas de tirets\n'));
+});
+
 test('Index EDGAR : URL du jour et jours ouvrés précédents', () => {
   assert.equal(dailyIndexURL('2020-03-18'), 'https://www.sec.gov/Archives/edgar/daily-index/2020/QTR1/form.20200318.idx');
   assert.equal(dailyIndexURL('2026-12-08'), 'https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261208.idx');
