@@ -1,4 +1,5 @@
-# Collecte horaire : SEC (dépôts, Form 4 du portefeuille et du marché américain), GLEIF, GDELT, X si activé.
+# Collecte horaire : SEC (dépôts, Form 4 du portefeuille et du marché américain), AMF (déclarations des
+# dirigeants), GLEIF, GDELT, X si activé.
 # Aucun serveur, aucun KV : l'état et les vues publiques sont publiés sur la branche orpheline « donnees »,
 # en un seul commit remplacé à chaque passage. Le déclencheur horaire exécute le code de main.
 name: Collecte horaire
@@ -30,6 +31,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: pdftotext (déclarations AMF)
+        run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y -q poppler-utils)
+
       - name: Tests hors ligne
         working-directory: code
         run: npm test
@@ -51,6 +55,8 @@ jobs:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'Actualites.fr Intelligence contact@actualites.fr' }}
           INSIDER_MAX_DOCS: ${{ vars.INSIDER_MAX_DOCS }}
           INSIDER_MARKET: ${{ vars.INSIDER_MARKET }}
+          AMF: ${{ vars.AMF }}
+          AMF_MAX_DOCS: ${{ vars.AMF_MAX_DOCS }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           X_MONTHLY_BUDGET_USD: ${{ vars.X_MONTHLY_BUDGET_USD }}
         run: node code/collect.mjs --state data

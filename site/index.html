@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<!-- Maquette v2 du 9 déc. 2026. Faits relevés : AMF (via ABC Bourse, 8 déc. 2026, à confirmer sur la BDIF avant publication),
-     SEC EDGAR (vérifiés le 7 déc. 2026). Voir intelligence/docs/pivot-qui-achete-qui-vend.md avant toute mise en production. -->
+<!-- Maquette v2 du 9 déc. 2026. Faits vérifiés sur les documents officiels : déclarations AMF (PDF BDIF 2026DD1165147,
+     2026DD1164867, 2026DD1164861, 2026DD1164982, 2026DD1164894, 2026DD1164571, 2026DD1164816, 2026DD1165177), formulaires 4 SEC
+     (Tower Semiconductor 0001976408-26-001040, Kimberly-Clark), formulaire 144 Airbnb. Voir docs/ avant toute mise en production. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actualités.fr · Qui achète, qui vend</title>
 <meta name="description" content="Chaque matin, les cessions, achats et intentions de vente déclarés par les dirigeants en France, en Belgique et aux États-Unis, avec le contexte qui les rend importants.">
@@ -65,7 +66,7 @@ section{padding:38px 0}
 .card h3{font-size:16px;margin:0 0 2px;color:#0B1F3A}
 /* comparaison */
 .vs{display:grid;gap:14px;grid-template-columns:1fr}
-.raw{background:#F7F8FA;border:1px dashed #C9CED6;border-radius:12px;padding:16px;font-size:13px}
+.raw{background:#F7F8FA;border:1px dashed #C9CED6;border-radius:12px;padding:16px;font-size:13px;overflow-x:auto}
 .raw table{width:100%;border-collapse:collapse}
 .raw td{padding:6px 4px;border-top:1px solid #E3E6EB;white-space:nowrap}
 .raw tr:first-child td{border-top:0}
@@ -120,11 +121,11 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
 
 <div class="navy tk" aria-label="Derniers dépôts">
   <div class="wrap mono">
-    <span><b>8 déc.</b> AMF · Dassault Systèmes : deux dirigeants cèdent 687 548 €</span>
-    <span><b>8 déc.</b> AMF · Wendel : le président du directoire acquiert 1,24 M€</span>
-    <span><b>8 déc.</b> AMF · Unibail-Rodamco-Westfield : le directeur général finance cède 382 080 €</span>
+    <span><b>9 déc.</b> AMF · Air Liquide : le président du conseil cède 13,86 M€</span>
+    <span><b>9 déc.</b> SEC 4 · Tower Semiconductor : le directeur des opérations cède 4,69 M$ en 8 ordres</span>
+    <span><b>8-9 déc.</b> AMF · Dassault Systèmes : deux dirigeants cèdent 687 548 €</span>
+    <span><b>9 déc.</b> AMF · Unibail-Rodamco-Westfield : le directeur général finance cède 382 080 €</span>
     <span><b>1er déc.</b> SEC 144 · Brian Chesky annonce une vente de 44,2 M$ d’actions Airbnb</span>
-    <span><b>27 nov.</b> SEC 4 · Kimberly-Clark : un administrateur cède toute sa ligne directe</span>
   </div>
 </div>
 
@@ -144,22 +145,22 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
 
     <div class="today" id="signaux">
       <h2>Ce matin</h2>
-      <p class="src small muted" id="today-source">Déclarations AMF publiées le 8 déc. 2026 et dépôts SEC récents · sélection</p>
+      <p class="src small muted" id="today-source">Déclarations AMF publiées les 8 et 9 déc. 2026 et dépôts SEC récents · sélection</p>
       <div id="today-list">
+        <div class="sig">
+          <span class="pill p-vente">Vente</span><span class="amt">13 861 445 €</span>
+          <p><strong>Air Liquide</strong> · Benoît Potier, président du conseil d’administration, 71 284 actions sur Euronext au prix déclaré de 194,45 €</p>
+          <span class="flag">Dirigeant numéro 1</span><span class="flag">Sur le marché</span>
+        </div>
         <div class="sig">
           <span class="pill p-vente">Ventes</span><span class="amt">687 548 €</span>
           <p><strong>Dassault Systèmes</strong> · le directeur financier et une directrice générale adjointe, le même jour</p>
-          <span class="flag">Ventes groupées</span><span class="flag">Directeur financier</span>
+          <span class="flag">Ventes groupées</span><span class="flag">Liées à un plan d’actions de performance</span>
         </div>
         <div class="sig">
-          <span class="pill p-achat">Achat</span><span class="amt">1 243 440 €</span>
-          <p><strong>Wendel</strong> · Laurent Mignon, président du directoire, 13 816 actions à 90,00 €</p>
-          <span class="flag">Dirigeant numéro 1</span>
-        </div>
-        <div class="sig">
-          <span class="pill p-vente">Vente</span><span class="amt">382 080 €</span>
-          <p><strong>Unibail-Rodamco-Westfield</strong> · Fabrice Mouchel, membre du directoire, directeur général finance</p>
-          <span class="flag">Directeur financier</span>
+          <span class="pill p-vente">Vente</span><span class="amt">4,69 M$</span>
+          <p><strong>Tower Semiconductor</strong> · Rafy Mor, directeur des opérations, 36 250 actions en 8 ordres</p>
+          <span class="flag">Plusieurs ordres regroupés</span>
         </div>
         <div class="sig">
           <span class="pill p-intention">Intention de vente</span><span class="amt">44,2 M$</span>
@@ -175,22 +176,25 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
   <div class="wrap">
     <div class="sec-h">
       <h2>La même déclaration, deux façons de la lire</h2>
-      <p class="muted">Les sites de cotation publient des lignes. Nous publions ce qu’elles veulent dire, avec la preuve.</p>
+      <p class="muted">Les listes brutes recopient le mot « Acquisition ». Nous lisons la déclaration jusqu’au bout.</p>
     </div>
     <div class="vs">
       <div class="raw">
         <p class="label muted" style="margin:0 0 8px">Ailleurs : la liste brute</p>
         <table class="mono">
-          <tr><td>Dassault Systemes</td><td>Cession</td><td>20 000</td><td>23,50€</td></tr>
-          <tr><td>Dassault Systemes</td><td>Cession</td><td>9 258</td><td>23,50€</td></tr>
+          <tr><td>Wendel</td><td>Acquisition</td><td>13 816</td><td>90,00€</td><td>1 243 440€</td></tr>
+          <tr><td>Elior Group</td><td>Acquisition</td><td>500 000</td><td>1,94€</td><td>968 000€</td></tr>
         </table>
       </div>
       <div class="ours">
         <span class="label" style="color:#8A5A00">Sur Actualités.fr</span>
-        <h3>Dassault Systèmes : le directeur financier et une directrice générale adjointe vendent le même jour</h3>
-        <p style="margin:0 0 6px"><span class="amt">687 548 €</span> au total. Rouven Bergmann, directeur général adjoint finances, cède 20 000 actions (470 000 €) ; Elisa Prisner-Levyne, directrice générale adjointe, 9 258 actions (217 548 €). Prix déclaré : 23,50 €.</p>
-        <p class="small muted" style="margin:0">Opérations du 7 déc. 2026, déclarations publiées le 8 déc. · Source : déclarations des dirigeants, AMF</p>
-        <span class="flag">Ventes groupées</span><span class="flag">Directeur financier</span><span class="flag">Habitude : il avait déjà vendu en décembre 2025</span>
+        <h3>Wendel : le président du directoire n’a pas acheté d’actions</h3>
+        <p style="margin:0 0 6px">Les 13 816 actions déclarées par Laurent Mignon sont des actions de performance attribuées en décembre 2022 et définitivement acquises le 6 décembre 2026, hors marché. Ce n’est pas son argent investi en bourse : nous ne le comptons pas comme un achat.</p>
+        <span class="flag">Remise d’actions de performance</span><span class="flag">Hors marché</span><span class="flag">Pas un signal d’achat</span>
+        <h3 style="margin-top:18px">Elior Group : un aller-retour, déclaré 55 jours ouvrés après l’opération</h3>
+        <p style="margin:0 0 6px">La même déclaration contient une cession et une acquisition de 500 000 actions, le même jour et au même prix (21 septembre 2026). Solde nul. Reçue par l’AMF le 7 décembre, pour un délai légal de 3 jours ouvrés.</p>
+        <span class="flag">Aller-retour</span><span class="flag">Déclaration tardive</span>
+        <p class="small muted" style="margin:10px 0 0">Source : déclarations des dirigeants publiées par l’AMF (BDIF 2026DD1164894 et 2026DD1164571).</p>
       </div>
     </div>
   </div>
@@ -205,10 +209,10 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
     <div class="grid">
       <div class="card">
         <h3>Cessions · France</h3>
-        <p class="small muted" style="margin:0 0 10px">AMF, opérations du 7 déc. 2026</p>
-        <p style="margin:0 0 10px"><strong>Dassault Systèmes</strong> · deux dirigeants · <span class="amt">687 548 €</span></p>
-        <p style="margin:0 0 10px"><strong>Unibail-Rodamco-Westfield</strong> · directeur général finance · <span class="amt">382 080 €</span></p>
-        <p style="margin:0"><strong>Wavestone</strong> · Patrick Hirigoyen, directeur général délégué · <span class="amt">83 820 €</span></p>
+        <p class="small muted" style="margin:0 0 10px">AMF, déclarations publiées les 8 et 9 déc. 2026</p>
+        <p style="margin:0 0 10px"><strong>Air Liquide</strong> · président du conseil · <span class="amt">13 861 445 €</span></p>
+        <p style="margin:0 0 10px"><strong>Dassault Systèmes</strong> · deux dirigeants, liées à un plan · <span class="amt">687 548 €</span></p>
+        <p style="margin:0"><strong>Unibail-Rodamco-Westfield</strong> · directeur général finance · <span class="amt">382 080 €</span></p>
       </div>
       <div class="card">
         <h3>Ventes à venir · États-Unis</h3>
@@ -219,14 +223,15 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
       <div class="card">
         <h3>Grosses ventes · États-Unis</h3>
         <p class="small muted" style="margin:0 0 10px">SEC, formulaire 4</p>
-        <p style="margin:0 0 10px"><strong>Kimberly-Clark</strong> · un administrateur cède 48 551 actions, toute sa ligne directe · <span class="amt">5,24 M$</span></p>
-        <p style="margin:0"><strong>Similarweb</strong> · un administrateur cède 403 218 actions · <span class="amt">3,31 M$</span></p>
+        <p style="margin:0 0 10px"><strong>Tower Semiconductor</strong> · directeur des opérations, 8 ordres, déposé le 9 déc. · <span class="amt">4,69 M$</span></p>
+        <p style="margin:0"><strong>Kimberly-Clark</strong> · un administrateur cède toute sa ligne directe · <span class="amt">5,24 M$</span></p>
       </div>
       <div class="card">
-        <h3>Achats notables</h3>
-        <p class="small muted" style="margin:0 0 10px">AMF, publiés le 8 déc. 2026</p>
-        <p style="margin:0 0 10px"><strong>Wendel</strong> · Laurent Mignon, président du directoire · <span class="amt">1 243 440 €</span></p>
-        <p class="small muted" style="margin:0">Un dirigeant qui achète avec son propre argent ne garantit rien, mais c’est le signal que les investisseurs suivent le plus.</p>
+        <h3>Achats et souscriptions · France</h3>
+        <p class="small muted" style="margin:0 0 10px">AMF, déclarations publiées les 8 et 9 déc. 2026</p>
+        <p style="margin:0 0 10px"><strong>Eramet</strong> · Jérôme Duval, administrateur, souscription · <span class="amt">585 816 €</span></p>
+        <p style="margin:0 0 10px"><strong>Freelance.com</strong> · un administrateur (personne morale) achète sur le marché · <span class="amt">368 369 €</span></p>
+        <p class="small muted" style="margin:0">Exclues : les remises d’actions de performance (Wendel, AXA), qui ne sont pas des achats.</p>
       </div>
     </div>
   </div>
@@ -245,8 +250,11 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
       <div><b>Toute la ligne cédée</b><span class="muted">Détention après l’opération, telle que déclarée : vente partielle ou sortie complète.</span></div>
       <div><b>Déclaration tardive</b><span class="muted">Délai légal : 3 jours ouvrés en Europe (règlement abus de marché, article 19), 2 jours ouvrés aux États-Unis (formulaire 4).</span></div>
       <div><b>Habitude ou exception</b><span class="muted">Le déclarant vend-il chaque année à la même période, ou est-ce une première ?</span></div>
+      <div><b>Remise, pas achat</b><span class="muted">Actions gratuites ou de performance, aller-retour du même jour : signalés comme tels, jamais comptés comme des achats.</span></div>
+      <div><b>Plusieurs ordres, une opération</b><span class="muted">Les ventes d’un même dépôt sont regroupées : total, prix moyen pondéré, prix extrêmes.</span></div>
+      <div><b>Sur le marché ou non</b><span class="muted">Lieu de la transaction déclaré : marché réglementé, hors plateforme, fonds d’actionnariat salarié.</span></div>
     </div>
-    <p class="small muted" style="margin:22px 0 0">Sources : déclarations des dirigeants publiées par l’AMF (France) et la FSMA (Belgique), dépôts SEC EDGAR (États-Unis). Chaque signal renvoie au document officiel. Erreur ou correction : nous l’indiquons publiquement. Données de démonstration relevées le 7 et le 8 décembre 2026.</p>
+    <p class="small muted" style="margin:22px 0 0">Sources : déclarations des dirigeants publiées par l’AMF (France) et la FSMA (Belgique), dépôts SEC EDGAR (États-Unis). Chaque signal renvoie au document officiel. Erreur ou correction : nous l’indiquons publiquement. Exemples vérifiés sur les déclarations officielles le 9 décembre 2026.</p>
   </div>
 </section>
 
@@ -313,40 +321,44 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
 </footer>
 
 <script>
-// Données vivantes : quand la collecte publie dirigeants.json, « Ce matin » affiche les plus gros achats et ventes.
-// Sinon la sélection datée reste affichée. Aucun innerHTML, liens SEC uniquement.
+// Données vivantes : quand la collecte publie dirigeants.json, « Ce matin » affiche les plus grosses cessions et achats
+// en France (AMF) et aux États-Unis (SEC). Sinon la sélection vérifiée reste affichée. Aucun innerHTML ; liens
+// officiels uniquement (sec.gov, bdif.amf-france.org).
 (function () {
   var URL_DATA = 'https://raw.githubusercontent.com/recherchefr/actualitesfr/donnees/public/dirigeants.json';
-  var usd = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 });
+  var fmt = function (v, eur) { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: eur ? 'EUR' : 'USD', notation: 'compact', maximumFractionDigits: 2 }).format(v); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  var official = function (u) { return typeof u === 'string' && (u.indexOf('https://www.sec.gov/') === 0 || u.indexOf('https://bdif.amf-france.org/') === 0); };
   var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
   if (ctrl) setTimeout(function () { ctrl.abort(); }, 6000);
   fetch(URL_DATA, ctrl ? { signal: ctrl.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-    if (!data || !Array.isArray(data.achats) || !Array.isArray(data.ventes)) return;
-    var rows = data.achats.slice(0, 2).concat(data.ventes.slice(0, 2));
+    if (!data || !Array.isArray(data.ventes)) return;
+    var fr = data.france || { ventes: [], achats: [] };
+    var rows = (fr.ventes || []).slice(0, 2).concat((data.ventes || []).slice(0, 1), (fr.achats || []).slice(0, 1), (data.achats || []).slice(0, 1));
     var list = document.getElementById('today-list');
     var source = document.getElementById('today-source');
-    if (!rows.length || !list || !source) return;
+    if (rows.length < 3 || !list || !source) return;
     list.textContent = '';
     rows.forEach(function (t) {
       var achat = t.direction === 'achat';
+      var eur = t.currency === 'EUR';
       var owner = (t.owners && t.owners[0]) || {};
       var item = el('div', 'sig');
-      item.appendChild(el('span', 'pill ' + (achat ? 'p-achat' : 'p-vente'), achat ? 'Achat' : 'Vente'));
-      item.appendChild(el('span', 'amt', typeof t.value === 'number' ? usd.format(t.value) : ''));
+      item.appendChild(el('span', 'pill ' + (achat ? 'p-achat' : 'p-vente'), achat ? (t.codeLabel === 'Souscription' ? 'Souscription' : 'Achat') : 'Vente'));
+      item.appendChild(el('span', 'amt', typeof t.value === 'number' ? fmt(t.value, eur) : ''));
       var p = el('p');
       p.appendChild(el('strong', '', (t.issuer && t.issuer.name) || 'Émetteur'));
-      p.appendChild(document.createTextNode(' · ' + (owner.name || 'Déclarant') + (owner.roles && owner.roles.length ? ', ' + owner.roles[0] : '')));
+      p.appendChild(document.createTextNode(' · ' + (owner.name || 'Déclarant') + (owner.roles && owner.roles.length ? ', ' + owner.roles[0] : '') + (eur ? ' · France' : ' · États-Unis')));
       item.appendChild(p);
+      if (t.lignes > 1) item.appendChild(el('span', 'flag', t.lignes + ' ordres regroupés'));
+      if ((t.flags || []).indexOf('lie_plan') >= 0) item.appendChild(el('span', 'flag', 'Liée à un plan d’actions de performance'));
       if (t.plan10b5_1) item.appendChild(el('span', 'flag', 'Vente programmée (plan 10b5-1)'));
-      if (typeof t.url === 'string' && t.url.indexOf('https://www.sec.gov/') === 0) {
-        var a = el('a', 'small', 'Dépôt SEC'); a.href = t.url; a.rel = 'noopener'; a.style.marginLeft = '4px'; item.appendChild(a);
-      }
+      if (official(t.url)) { var a = el('a', 'small', eur ? 'Déclaration AMF' : 'Dépôt SEC'); a.href = t.url; a.rel = 'noopener'; a.style.marginLeft = '4px'; item.appendChild(a); }
       list.appendChild(item);
     });
-    source.textContent = 'SEC, formulaires 4 · plus gros achats et ventes sur ' + (data.fenetreJours || 7) + ' jours · mis à jour le ' +
+    source.textContent = 'AMF et SEC · plus grosses cessions et achats sur ' + (data.fenetreJours || 7) + ' jours · mis à jour le ' +
       (data.generatedAt ? new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' }) : '');
-  }).catch(function () { /* données indisponibles : sélection datée conservée */ });
+  }).catch(function () { /* données indisponibles : sélection vérifiée conservée */ });
 })();
 </script>
 </body>

@@ -8,11 +8,11 @@ Journal (entrée la plus récente en premier).
 | Élément | État vérifié |
 |---|---|
 | Dépôt | `recherchefr/actualitesfr`, public, créé le 9 déc. 2026 par le porteur du projet. Import initial du moteur, du site et des docs depuis `verityWt/actualites-milliards` (dossier `intelligence/`, branche `intelligence-v1`), sans l'historique de l'ancien site. |
-| Tests | `npm test` : 33 réussis, 0 échec (exécuté le 9 déc. dans l'environnement de Claude). |
+| Tests | `npm test` : 46 réussis, 0 échec (9 déc., environnement Claude et GitHub Actions). |
 | Collecte | Workflow `collect.yml` horaire vers la branche `donnees`. Première exécution réelle : à constater après la poussée initiale. |
-| Dirigeants (Form 4) | Portefeuille et marché américain entier via l'index quotidien EDGAR. Testé sur documents réels, jamais exécuté sur le réseau réel avant ce dépôt. |
-| AMF | En cours : API BDIF identifiée (`https://bdif.amf-france.org/back/api/v1/informations?TypesInformation=DD&From=0&Size=50`, champs `numero`, `datePublication`, `societes[].raisonSociale`, `documents[].path`), déclaration au format PDF (`/back/api/v1/documents/<path>`). Un tiers signale un blocage possible des adresses IP non françaises : à vérifier depuis GitHub Actions. |
-| Site | Home v2 (persona professionnels du patrimoine) et Radar. Prévisualisation GitHub Pages : à constater après activation. |
+| Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
+| AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. : 40 déclarations lues, 0 erreur. Depuis GitHub Actions : à constater (blocage possible des IP non françaises signalé par un tiers). |
+| Site | Home v2 corrigée : exemples vérifiés sur les PDF AMF et XML SEC ; Wendel n'est plus présenté comme un achat (remise d'actions de performance). Prévisualisation GitHub Pages : activation demandée au porteur du projet (Settings > Pages > GitHub Actions), mon accès ne le permet pas. |
 | X | Désactivé (pas de compte développeur ni de budget). |
 | Coûts | 0 € constaté. |
 | Ancien dépôt | `verityWt/actualites-milliards` : 6 commits locaux de Claude jamais poussés (jeton invalide). Leur contenu est repris ici ; l'ancien dépôt n'est plus la source de vérité du chantier. |
@@ -20,7 +20,7 @@ Journal (entrée la plus récente en premier).
 ## Décisions en attente du porteur du projet
 
 1. Valider le persona et l'offre (`docs/concurrence-et-positionnement.md`), dont la priorité redonnée à l'AMF et la FSMA.
-2. Autoriser `bdif.amf-france.org`, `www.sec.gov`, `data.sec.gov` dans les domaines de l'environnement Claude (validation sur données réelles depuis la session).
+2. Activer GitHub Pages (Settings > Pages > Source : GitHub Actions).
 3. Compte développeur X et plafond mensuel (dans 25 €/mois).
 4. Outil de lettre d'information (offre gratuite) et adresse d'expédition.
 5. Bascule du domaine actualites.fr vers ce site (et compte Cloudflare) : plus tard, sur validation.
@@ -28,8 +28,8 @@ Journal (entrée la plus récente en premier).
 
 ## Priorités
 
-1. Constater la première collecte réelle (Form 4) et contrôler `dirigeants.json` contre trois dépôts ouverts à la main.
-2. Déclarations AMF : lecteur BDIF (liste et PDF), repères (ventes groupées, fonction, déclaration tardive au-delà de 3 jours ouvrés), intégration dans `dirigeants.json` (section France, montants en euros).
+1. Constater la collecte AMF depuis GitHub Actions (statut `amf` de `status.json`) ; si les IP non françaises sont bloquées, décider d'un autre point de collecte.
+2. GDELT renvoie 429 depuis GitHub Actions : espacer ou réduire les requêtes.
 3. Pages société et dirigeant statiques ; lettre du matin (gabarit et archive web).
 4. Schedule 13D et 13G, formulaire 144.
 5. FSMA (Belgique).
@@ -51,6 +51,17 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 19:30 UTC, Claude (Opus 5.5) : validation réelle, flux SEC, lecteur AMF, home corrigée
+- Commits : PR #1 `3ef699b` (Form 4 au fil de l'eau, index absent non bloquant, ordres regroupés) ; PR #2 (lecteur AMF, section France, home corrigée).
+- Tests exécutés : `npm test` → 46 réussis, 0 échec ; CI GitHub verte sur PR #1.
+- Collecte réelle : oui. GitHub Actions (17:35 UTC) : SEC 133 appels OK, GLEIF 22/22, GDELT 429. Environnement Claude : flux SEC du jour, 25 dépôts lus sur 25 ; AMF, 40 déclarations lues, 0 erreur.
+- Contrôles : Tesla, Nvidia, Amazon (publié contre XML SEC : identiques) ; 11 déclarations AMF relues sur PDF.
+- Déploiement constaté : non (GitHub Pages à activer par le porteur du projet).
+- Coûts et quotas : aucun.
+- Fait : flux « Latest Filings » ; index manquant (403) traité comme absent ; ordres regroupés par dépôt ; lecteur AMF ; vues France et États-Unis séparées ; bulletin et alertes France ; home corrigée (Wendel, Elior en démonstration).
+- Non fait / bloqué : Pages ; validation AMF depuis GitHub Actions ; GDELT 429.
+- Prochaine priorité : constater la collecte AMF sur GitHub, puis pages société et dirigeant et lettre du matin.
 
 ### 2026-12-09 17:45 UTC, Claude (Opus 5.5) : création du dépôt
 - Commit : import initial (moteur, tests, fixtures SEC réelles, site, workflows, docs).

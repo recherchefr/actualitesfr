@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { runCollection } from '../lib/pipeline.mjs';
@@ -36,7 +37,7 @@ function fakeClient(routes) {
     for (const [pattern, handler] of routes) if (url.includes(pattern)) return handler(url);
     throw Object.assign(new Error('unexpected ' + url), { code: 'test' });
   };
-  return { stats, getJSON: async url => route(url), getText: async url => route(url), seen: stats };
+  return { stats, getJSON: async url => route(url), getText: async url => route(url), getBuffer: async url => route(url), seen: stats };
 }
 
 test('dirigeants : portefeuille puis index quotidien, dédoublonnage, échec retenté plus tard, vues publiques', async () => {
@@ -105,4 +106,36 @@ test('dirigeants : rien sans User-Agent SEC, et marché coupé par INSIDER_MARKE
   await runCollection({ stateDir: dir, nowIso: '2025-01-13T12:00:00Z', client, portfolioFile, env: {} });
   await runCollection({ stateDir: dir, nowIso: '2025-01-13T12:00:00Z', client, portfolioFile, env: { SEC_USER_AGENT: 'Test Org test@example.org', INSIDER_MARKET: '0' } });
   assert.deepEqual(urls.filter(u => u.includes('sec.gov')), []);
+});
+
+test('AMF : liste BDIF et PDF réels, lecture, section France du bulletin, déclarations déjà lues ignorées', { skip: (() => { try { execFileSync('pdftotext', ['-v'], { stdio: 'ignore' }); return false; } catch { return 'pdftotext absent'; } })() }, async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'intel-amf-'));
+  const portfolioFile = path.join(dir, 'portfolio.json');
+  await writeFile(portfolioFile, JSON.stringify({ version: 1, companies: [] }));
+  const amfDir = new URL('../fixtures/amf/', import.meta.url);
+  const fullList = JSON.parse(readFileSync(new URL('liste-bdif-dd-20261209.json', amfDir), 'utf8'));
+  const keep = ['2026DD1165147', '2026DD1165220', '2026DD1164894'];
+  const body = { ...fullList, result: fullList.result.filter(i => keep.includes(i.numero)) };
+  const pdfs = [];
+  const client = fakeClient([
+    ['/back/api/v1/informations', () => body],
+    ['/back/api/v1/documents/', url => { const n = /(\d{4}DD\d+)\//.exec(url)[1]; pdfs.push(n); return readFileSync(new URL(n + '.pdf', amfDir)); }],
+    ['api.gleif.org', () => ({ data: [] })],
+  ]);
+  const { summary } = await runCollection({ stateDir: dir, nowIso: '2026-12-09T18:00:00Z', client, portfolioFile, env: { INSIDER_MARKET: '0' } });
+  assert.equal(summary.sources.amf.status, 'ok');
+  assert.equal(summary.added.insiders, 3);
+  assert.deepEqual(pdfs.sort(), [...keep].sort());
+  const pub = JSON.parse(await readFile(path.join(dir, 'public/dirigeants.json'), 'utf8'));
+  assert.deepEqual(pub.france.ventes.map(v => [v.issuer.name, v.value, v.currency]), [["L'AIR LIQUIDE", 13861444.68, 'EUR']]);
+  assert.deepEqual(pub.france.achats.map(v => v.issuer.name), ['NEXANS']);
+  assert.deepEqual(pub.france.remises.map(v => v.owners[0].name), ['Laurent MIGNON']);
+  assert.equal(pub.ventes.length, 0, 'aucun mélange avec les États-Unis');
+  const md = await readFile(path.join(dir, 'public/bulletin.md'), 'utf8');
+  assert.match(md, /Qui achète, qui vend \(dirigeants en France, AMF/);
+  assert.match(md, /13\s861\s445\s€\*\* · L'AIR LIQUIDE · BENOIT POTIER/);
+  assert.ok(!md.includes('—'));
+  const before = pdfs.length;
+  await runCollection({ stateDir: dir, nowIso: '2026-12-09T19:00:00Z', client, portfolioFile, env: { INSIDER_MARKET: '0' } });
+  assert.equal(pdfs.length, before, 'déclarations déjà lues non retéléchargées');
 });
