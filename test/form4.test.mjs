@@ -1,0 +1,163 @@
+// Tests du module dirigeants (Form 4) et de l'index quotidien EDGAR.
+// Documents réels : fixtures/sec/ (provenance dans fixtures/sec/README.md).
+// Les tests de classement et de plan 10b5-1 utilisent des données fictives, signalées comme telles.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseXML, XMLError, at, txt } from '../lib/xml.mjs';
+import { parseOwnershipXML, extractOwnershipXML, rawXmlURL, insiderRows, rankInsiders, TRANSACTION_CODES } from '../lib/form4.mjs';
+import { parseFormIndex, dailyIndexURL, submissionURL, previousBusinessDays } from '../lib/edgar-index.mjs';
+import { secFilings } from '../lib/parse.mjs';
+
+const fixture = name => readFileSync(new URL('../fixtures/sec/' + name, import.meta.url), 'utf8');
+
+test('XML : entités, CDATA, espaces de noms, balises auto-fermantes', () => {
+  const root = parseXML('<?xml version="1.0"?><!-- note --><a:r xmlns:a="urn:x"><a:b id="F1">AT&amp;T &#233;t&#xE9;</a:b><c><![CDATA[<brut>]]></c><d/></a:r>');
+  assert.equal(root.name, 'r');
+  assert.equal(txt(at(root, 'b')), 'AT&T été');
+  assert.equal(at(root, 'b').attrs.id, 'F1');
+  assert.equal(txt(at(root, 'c')), '<brut>');
+  assert.ok(at(root, 'd'));
+});
+
+test('XML : refus des DTD, des balises mal fermées, des racines multiples et des documents trop grands', () => {
+  assert.throws(() => parseXML('<!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]><x>&e;</x>'), XMLError);
+  assert.throws(() => parseXML('<a><b></a></b>'), XMLError);
+  assert.throws(() => parseXML('<a>'), XMLError);
+  assert.throws(() => parseXML('<a/><b/>'), XMLError);
+  assert.throws(() => parseXML('texte<a/>'), XMLError);
+  assert.throws(() => parseXML('<a>' + 'x'.repeat(50) + '</a>', { maxLength: 20 }), XMLError);
+  assert.throws(() => parseXML('<a>' + '<b>'.repeat(80) + '</b>'.repeat(80) + '</a>'), XMLError);
+});
+
+test('Form 4 réel (Snowflake) : exercice puis cinq ventes à prix moyen pondéré', () => {
+  const doc = parseOwnershipXML(fixture('form4-snowflake-2022-12-13.xml'));
+  assert.equal(doc.documentType, '4');
+  assert.deepEqual(doc.issuer, { cik: '0001640147', name: 'Snowflake Inc.', ticker: 'SNOW' });
+  assert.equal(doc.owners[0].name, 'Scarpelli Michael');
+  assert.deepEqual(doc.owners[0].roles, ['Dirigeant : Chief Financial Officer']);
+  assert.equal(doc.aff10b5One, null, 'schéma antérieur à la case 10b5-1');
+  const actions = doc.transactions.filter(t => t.table === 'action');
+  assert.equal(actions.length, 6);
+  assert.equal(actions[0].code, 'M');
+  assert.equal(actions[0].direction, 'autre');
+  const ventes = actions.filter(t => t.direction === 'vente');
+  assert.equal(ventes.length, 5);
+  assert.deepEqual([ventes[0].shares, ventes[0].price, ventes[0].value, ventes[0].sharesAfter], [73170, 150.841, 11037035.97, 227927]);
+  assert.ok(ventes.every(t => t.priceIsAverage && t.date === '2022-12-13' && t.ownership === 'directe'));
+  const derive = doc.transactions.find(t => t.table === 'derive');
+  assert.deepEqual([derive.code, derive.exercisePrice, derive.underlying, derive.underlyingShares], ['M', 8.88, 'Class A Common Stock', 200000]);
+});
+
+test('Form 4 réel (374Water) : attribution gratuite, jamais présentée comme achat', () => {
+  const doc = parseOwnershipXML(fixture('form4-374water-2025-04-30.xml'));
+  assert.equal(doc.aff10b5One, false);
+  assert.equal(doc.transactions.length, 2);
+  for (const t of doc.transactions) {
+    assert.equal(t.code, 'A');
+    assert.equal(t.direction, 'autre');
+    assert.equal(t.value, null, 'prix nul : pas de valeur');
+    assert.equal(t.codeLabel, TRANSACTION_CODES.A);
+  }
+  assert.equal(doc.transactions[0].shares, 757756);
+  assert.equal(doc.transactions[1].shares, 757576);
+});
+
+test('Form 4 réel (Vertex) : tableau des dérivés seul', () => {
+  const doc = parseOwnershipXML(fixture('form4-vertex-derive-2020-10-15.xml'));
+  assert.deepEqual(doc.owners[0].roles, ['Administrateur']);
+  assert.equal(doc.transactions.length, 1);
+  assert.equal(doc.transactions[0].table, 'derive');
+  assert.equal(doc.transactions[0].exercisePrice, null);
+  assert.equal(doc.transactions[0].noteIds[0], 'F1');
+});
+
+test('Soumission EDGAR réelle (AAR Corp) : en-tête et XML intégré', () => {
+  const { header, xml } = extractOwnershipXML(fixture('soumission-0001127602-25-001055.txt'));
+  assert.deepEqual(header, { accession: '0001127602-25-001055', type: '4', filedAsOf: '2025-01-10', acceptance: '20250110160730' });
+  const doc = parseOwnershipXML(xml);
+  assert.equal(doc.issuer.ticker, 'AIR');
+  assert.deepEqual(doc.owners[0].roles, ['Dirigeant : Senior VP, GC, CAO & Secretary']);
+  const [t] = doc.transactions;
+  assert.deepEqual([t.code, t.direction, t.shares, t.price, t.value, t.sharesAfter], ['S', 'vente', 1500, 66.903, 100354.5, 37565]);
+  const rows = insiderRows(doc, { accession: header.accession, filingDate: header.filedAsOf, scope: 'marche' });
+  assert.equal(rows[0].id, 'sec4:0001127602-25-001055:action:0');
+  assert.equal(rows[0].owners[0].name, 'Garascia Jessica A.');
+  assert.throws(() => insiderRows(doc, { accession: '../x' }));
+  assert.throws(() => extractOwnershipXML('<SEC-DOCUMENT>sans XML</SEC-DOCUMENT>'));
+});
+
+test('Form 4 : rejet des documents incohérents', () => {
+  assert.throws(() => parseOwnershipXML('<autre/>'));
+  assert.throws(() => parseOwnershipXML('<ownershipDocument><documentType>4</documentType><issuer><issuerCik>abc</issuerCik></issuer></ownershipDocument>'));
+  assert.throws(() => parseOwnershipXML('<ownershipDocument><documentType>10-K</documentType></ownershipDocument>'));
+});
+
+// Document fictif minimal pour les deux sources du drapeau 10b5-1 (aucune donnée réelle).
+const fictif = (aff, note) => `<ownershipDocument><documentType>4</documentType><issuer><issuerCik>1</issuerCik><issuerName>Exemple fictif Inc</issuerName><issuerTradingSymbol>NONE</issuerTradingSymbol></issuer>
+<reportingOwner><reportingOwnerId><rptOwnerCik>2</rptOwnerCik><rptOwnerName>Declarant fictif</rptOwnerName></reportingOwnerId><reportingOwnerRelationship><isDirector>true</isDirector></reportingOwnerRelationship></reportingOwner>
+${aff === undefined ? '' : `<aff10b5One>${aff}</aff10b5One>`}<nonDerivativeTable><nonDerivativeTransaction><transactionDate><value>2026-12-01</value></transactionDate>
+<transactionCoding><transactionCode>S</transactionCode>${note ? '<footnoteId id="F1"/>' : ''}</transactionCoding><transactionAmounts><transactionShares><value>10</value></transactionShares>
+<transactionPricePerShare><value>2.5</value></transactionPricePerShare><transactionAcquiredDisposedCode><value>D</value></transactionAcquiredDisposedCode></transactionAmounts></nonDerivativeTransaction></nonDerivativeTable>
+<footnotes>${note ? '<footnote id="F1">Effected pursuant to a Rule 10b5-1 trading plan.</footnote>' : ''}</footnotes></ownershipDocument>`;
+
+test('Plan 10b5-1 : case du document ou note de la transaction', () => {
+  assert.equal(parseOwnershipXML(fictif('1')).transactions[0].plan10b5_1, 'document');
+  assert.equal(parseOwnershipXML(fictif('0', true)).transactions[0].plan10b5_1, 'note');
+  assert.equal(parseOwnershipXML(fictif(undefined)).transactions[0].plan10b5_1, null);
+  assert.equal(parseOwnershipXML(fictif('0')).issuer.ticker, null, 'NONE n’est pas un symbole');
+});
+
+test('Classement : ventes par valeur, fenêtre de dates, achats groupés par déclarant principal (données fictives)', () => {
+  const real = parseOwnershipXML(fixture('form4-snowflake-2022-12-13.xml'));
+  const rows = insiderRows(real, { accession: '0000000000-22-000001', filingDate: '2022-12-15' });
+  const ranked = rankInsiders(rows, { nowMs: Date.parse('2022-12-16T00:00:00Z') });
+  assert.equal(ranked.ventes.length, 5);
+  assert.equal(ranked.ventes[0].value, 11371931.3);
+  assert.equal(ranked.achats.length, 0);
+  assert.equal(rankInsiders(rows, { nowMs: Date.parse('2023-02-01T00:00:00Z') }).ventes.length, 0, 'hors fenêtre de 7 jours');
+  const achat = (owner, cik, value, joint) => ({
+    direction: 'achat', value, date: '2026-12-03', issuer: { cik: '0000000009', name: 'Exemple fictif Inc' },
+    owners: [{ cik, name: owner }, ...(joint ? [{ cik: '0000000099', name: 'Fonds fictif' }] : [])],
+  });
+  const groups = rankInsiders([achat('A fictif', '0000000001', 1000, true), achat('A fictif', '0000000001', 500)], { nowMs: Date.parse('2026-12-05T00:00:00Z') }).groupes;
+  assert.equal(groups.length, 0, 'un seul déclarant principal, même avec un co-déclarant');
+  const cluster = rankInsiders([achat('A fictif', '0000000001', 1000), achat('B fictif', '0000000002', 2000)], { nowMs: Date.parse('2026-12-05T00:00:00Z') }).groupes;
+  assert.equal(cluster.length, 1);
+  assert.deepEqual([cluster[0].owners.length, cluster[0].value, cluster[0].transactions], [2, 3000, 2]);
+});
+
+test('Index quotidien EDGAR réel : Form 4 dédoublonnés, types à plusieurs mots', () => {
+  const rows = parseFormIndex(fixture('index-form-20200318-extrait.idx'));
+  assert.equal(rows.length, 14, '15 lignes 4 et 4/A, un dépôt cité deux fois');
+  const joint = rows.find(r => r.accession === '0001638599-20-000324');
+  assert.deepEqual(joint.filers.map(f => f.name), ['667, L.P.', 'ACADIA PHARMACEUTICALS INC']);
+  assert.equal(joint.dateFiled, '2020-03-18');
+  assert.equal(rows.filter(r => r.form === '4/A').length, 3);
+  const g = parseFormIndex(fixture('index-form-20200318-extrait.idx'), { forms: new Set(['SC 13G/A']) });
+  assert.deepEqual(g.map(r => [r.accession, r.filers.length]), [['0001193125-20-077152', 2]]);
+  assert.throws(() => parseFormIndex('pas un index'));
+  assert.equal(submissionURL(joint.path), 'https://www.sec.gov/Archives/edgar/data/1551139/0001638599-20-000324.txt');
+  assert.throws(() => submissionURL('edgar/data/1/../../etc/passwd'));
+});
+
+test('Index EDGAR : URL du jour et jours ouvrés précédents', () => {
+  assert.equal(dailyIndexURL('2020-03-18'), 'https://www.sec.gov/Archives/edgar/daily-index/2020/QTR1/form.20200318.idx');
+  assert.equal(dailyIndexURL('2026-12-08'), 'https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261208.idx');
+  assert.deepEqual(previousBusinessDays('2026-12-07T10:00:00Z', 2), ['2026-12-04', '2026-12-03'], 'lundi : vendredi et jeudi');
+  assert.throws(() => dailyIndexURL('2026-13'));
+});
+
+test('SEC : documents principaux mis en forme (xslF345X06, xsl144X01) acceptés, traversée refusée', () => {
+  // Données fictives (CIK 1) ; les noms de documents reprennent le format constaté sur EDGAR le 7 déc. 2026.
+  const body = { cik: 1, name: 'Exemple fictif Inc', filings: { recent: {
+    accessionNumber: ['0000000001-26-000001', '0000000001-26-000002', '0000000001-26-000003', '0000000001-26-000004'],
+    primaryDocument: ['xslF345X06/form4.xml', 'xsl144X01/primary_doc.xml', '../xslF345X06/form4.xml', 'xslF345X06/../../x.xml'],
+    form: ['4', '144', '4', '4'], filingDate: ['2026-12-03', '2026-12-03', '2026-12-03', '2026-12-03'],
+  } } };
+  const rows = secFilings(body, '0000000001');
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].url, 'https://www.sec.gov/Archives/edgar/data/1/000000000126000001/xslF345X06/form4.xml');
+  assert.equal(rows[0].xmlUrl, 'https://www.sec.gov/Archives/edgar/data/1/000000000126000001/form4.xml');
+  assert.equal(rawXmlURL(rows[1].url), 'https://www.sec.gov/Archives/edgar/data/1/000000000126000002/primary_doc.xml');
+});

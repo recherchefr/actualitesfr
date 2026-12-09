@@ -1,0 +1,32 @@
+Description:           Daily Index of EDGAR Dissemination Feed by Form Type
+Last Data Received:    Mar 18, 2020
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+ 
+ 
+ 
+ 
+Form Type   Company Name                                                  CIK         Date Filed  File Name
+---------------------------------------------------------------------------------------------------------------------------------------------
+1-A         DLP Positive Note Fund LLC                                    1806014     20200318    edgar/data/1806014/0001140361-20-006155.txt         
+1-A         Investment Grade R.E. Income Fund, L.P.                       1798925     20200318    edgar/data/1798925/0001493152-20-004281.txt         
+1-A POS     Belpointe REIT, Inc.                                          1749817     20200318    edgar/data/1749817/0001010549-20-000033.txt         
+4           10x Genomics, Inc.                                            1770787     20200318    edgar/data/1770787/0000899243-20-008928.txt         
+4           667, L.P.                                                     1551139     20200318    edgar/data/1551139/0001638599-20-000321.txt         
+4           667, L.P.                                                     1551139     20200318    edgar/data/1551139/0001638599-20-000322.txt         
+4           667, L.P.                                                     1551139     20200318    edgar/data/1551139/0001638599-20-000323.txt         
+4           667, L.P.                                                     1551139     20200318    edgar/data/1551139/0001638599-20-000324.txt         
+4           AAR CORP                                                      1750        20200318    edgar/data/1750/0001127602-20-011233.txt            
+4           ABEONA THERAPEUTICS INC.                                      318306      20200318    edgar/data/318306/0001493152-20-004252.txt          
+4           ABEONA THERAPEUTICS INC.                                      318306      20200318    edgar/data/318306/0001493152-20-004254.txt          
+4           ABEONA THERAPEUTICS INC.                                      318306      20200318    edgar/data/318306/0001493152-20-004255.txt          
+4           ABEONA THERAPEUTICS INC.                                      318306      20200318    edgar/data/318306/0001493152-20-004256.txt          
+4           ACADIA PHARMACEUTICALS INC                                    1070494     20200318    edgar/data/1070494/0001638599-20-000324.txt         
+4           ACI WORLDWIDE, INC.                                           935036      20200318    edgar/data/935036/0001269847-20-000023.txt          
+4/A         ARENA PHARMACEUTICALS INC                                     1080709     20200318    edgar/data/1080709/0001209191-20-019882.txt         
+4/A         Armstrong Flooring, Inc.                                      1655075     20200318    edgar/data/1655075/0001209191-20-019902.txt         
+4/A         Armstrong Flooring, Inc.                                      1655075     20200318    edgar/data/1655075/0001209191-20-019903.txt         
+SC 13G      AMC Networks Inc.                                             1514991     20200318    edgar/data/1514991/0001140361-20-006146.txt         
+SC 13G      Abbhi Investments, LLC                                        1806888     20200318    edgar/data/1806888/0001104659-20-034925.txt         
+SC 13G/A    RING ENERGY, INC.                                             1384195     20200318    edgar/data/1384195/0001193125-20-077152.txt         
+SC 13G/A    VANLOH S WIL JR                                               1098463     20200318    edgar/data/1098463/0001193125-20-077152.txt         

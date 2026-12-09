@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-09",
+  "sources": [
+    {
+      "id": "gdelt",
+      "name": "GDELT Project, DOC API 2.0",
+      "status": "active",
+      "use": "Métadonnées de couverture médiatique mondiale (titres, liens, domaine, langue, pays de la source, date d'indexation) et volume d'articles.",
+      "license": "Usage illimité, y compris commercial, sans frais ; redistribution autorisée avec citation du GDELT Project et lien vers https://www.gdeltproject.org/.",
+      "termsUrl": "https://www.gdeltproject.org/about.html#termsofuse",
+      "limits": "Cadence locale : une requête toutes les 6 secondes. Les articles appartiennent à leurs éditeurs : seuls titres, liens et métadonnées sont repris, jamais le texte.",
+      "cost": "0 €"
+    },
+    {
+      "id": "sec",
+      "name": "SEC EDGAR, data.sec.gov (submissions)",
+      "status": "active_if_identified",
+      "use": "Documents réglementaires officiels des sociétés cotées aux États-Unis (8-K, 10-K, 10-Q, formulaires 4, etc.).",
+      "license": "Données publiques de l'administration fédérale américaine, accès gratuit.",
+      "termsUrl": "https://www.sec.gov/os/accessing-edgar-data",
+      "limits": "Déclaration obligatoire d'un User-Agent avec contact ; plafond SEC de 10 requêtes par seconde ; cadence locale de 4 requêtes par seconde au plus.",
+      "cost": "0 €"
+    },
+    {
+      "id": "sec-dirigeants",
+      "name": "SEC EDGAR, formulaires 4 (XML) et index quotidien par type de formulaire",
+      "status": "active_if_identified",
+      "use": "Transactions déclarées par les dirigeants, administrateurs et actionnaires de plus de 10 % : portefeuille suivi (tous codes, 400 jours) et ensemble du marché américain (achats P et ventes S, 21 jours), via https://www.sec.gov/Archives/edgar/daily-index/.",
+      "license": "Données publiques de l'administration fédérale américaine, accès gratuit.",
+      "termsUrl": "https://www.sec.gov/os/accessing-edgar-data",
+      "limits": "Même User-Agent identifié que data.sec.gov ; cadence locale de 4 requêtes par seconde sur www.sec.gov ; 120 documents au plus par exécution (variable INSIDER_MAX_DOCS) ; marché entier désactivable (INSIDER_MARKET=0).",
+      "cost": "0 €"
+    },
+    {
+      "id": "gleif",
+      "name": "GLEIF, API LEI",
+      "status": "active",
+      "use": "Identité juridique des entités (LEI, raison sociale, pays, statut d'enregistrement).",
+      "license": "CC0 1.0 (domaine public).",
+      "termsUrl": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+      "limits": "Rafraîchissement hebdomadaire par entité ; cadence locale d'une requête par seconde.",
+      "cost": "0 €"
+    },
+    {
+      "id": "x",
+      "name": "X API v2, recherche récente",
+      "status": "disabled",
+      "use": "Déclarations publiques sur les entreprises en hausse ou pic de couverture, liens vers les publications originales.",
+      "license": "Conditions développeur X : droits d'affichage, de stockage, de suppression et de traitement IA à valider avant activation.",
+      "termsUrl": "https://developer.x.com/en/developer-terms",
+      "limits": "Inactif sans jeton X_BEARER_TOKEN et budget X_MONTHLY_BUDGET_USD positif. Plafond par exécution et grand livre mensuel des dépenses estimées.",
+      "cost": "Payant à l'usage ; prix unitaire à revalider dans la console X avant activation."
+    }
+  ]
+}

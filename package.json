@@ -1,0 +1,12 @@
+{
+  "name": "actualitesfr",
+  "private": true,
+  "description": "Actualités.fr · Qui achète, qui vend : déclarations des dirigeants (SEC, AMF, FSMA), collecte, site statique.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "collect": "node collect.mjs --state .state",
+    "build": "node scripts/build.mjs"
+  }
+}

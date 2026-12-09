@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Radar des entreprises des grandes fortunes · Actualites.fr Intelligence</title>
+<meta name="description" content="Documents officiels, identité juridique et attention médiatique des entreprises liées aux grandes fortunes, collectés chaque heure à partir de sources ouvertes, datés et sourcés.">
+<link rel="stylesheet" href="radar.css">
+<link rel="alternate" type="application/atom+xml" title="Alertes Actualites.fr Intelligence" href="https://raw.githubusercontent.com/recherchefr/actualitesfr/donnees/public/alertes.xml">
+<script type="module" src="radar.js"></script>
+</head>
+<body>
+<a class="rd-skip" href="#rd-main">Aller au contenu</a>
+<header class="rd-top"><div class="in">
+  <a class="logo" href="../">Actualites<span>.fr</span></a>
+  <nav aria-label="Rubriques"><a href="https://actualites.fr/milliardaires/">Fortunes</a><a href="https://actualites.fr/entreprises/">Entreprises</a><a href="https://actualites.fr/intelligence/">Intelligence Pro</a><a href="https://actualites.fr/radar/" aria-current="page">Radar</a></nav>
+</div></header>
+
+<main id="rd-main">
+<section class="rd-hero band"><div class="in">
+  <p class="rd-over">ACTUALITES.FR INTELLIGENCE · RADAR · VERSION DE PRÉPRODUCTION</p>
+  <h1>Radar des entreprises des grandes fortunes</h1>
+  <p class="rd-lead">Documents officiels, identité juridique et attention médiatique des groupes contrôlés ou dirigés par les plus grandes fortunes. Collecte automatique chaque heure à partir de sources ouvertes ; chaque information est datée et reliée à son origine.</p>
+  <div id="rd-status" class="rd-status" role="status" aria-live="polite">Chargement des données…</div>
+</div></section>
+
+<section class="band rd-body"><div class="in">
+  <div id="rd-kpis" class="rd-kpis" hidden></div>
+  <div class="rd-controls" id="rd-controls" hidden>
+    <label>Rechercher<input id="rd-q" type="search" placeholder="Entreprise, dirigeant, secteur, titre…" autocomplete="off"></label>
+    <label>Afficher<select id="rd-filter">
+      <option value="all">Toutes les entreprises</option>
+      <option value="alerts">Hausse ou pic de couverture</option>
+      <option value="filings">Documents SEC sur 7 jours</option>
+    </select></label>
+    <label>Trier par<select id="rd-sort">
+      <option value="attention">Attention médiatique</option>
+      <option value="filings">Documents récents</option>
+      <option value="name">Nom</option>
+    </select></label>
+    <div class="rd-actions">
+      <button type="button" id="rd-bulletin">Bulletin imprimable</button>
+      <a id="rd-feed" href="https://raw.githubusercontent.com/recherchefr/actualitesfr/donnees/public/alertes.xml">Flux d’alertes (Atom)</a>
+    </div>
+  </div>
+  <p id="rd-count" class="rd-count" aria-live="polite"></p>
+  <div id="rd-grid" class="rd-grid"></div>
+</div></section>
+
+<section class="band rd-offer"><div class="in">
+  <p class="rd-over">INTELLIGENCE PRO · PILOTE</p>
+  <h2>Le même radar sur votre propre liste</h2>
+  <p>Vous suivez des sociétés, des dirigeants ou des familles actionnaires : nous configurons votre liste et vous recevez chaque matin un bulletin daté, avec les nouveaux documents officiels, les hausses d’attention médiatique et les liens vers les sources originales.</p>
+  <ul>
+    <li>Jusqu’à 25 entreprises ou personnalités, ajoutées à votre demande</li>
+    <li>Bulletin quotidien et alertes par flux, sans installation</li>
+    <li>Identités juridiques contrôlées (LEI, CIK) et provenance de chaque ligne</li>
+    <li>Pilote d’un mois, tarif de lancement communiqué sur demande</li>
+  </ul>
+  <p><a class="rd-cta" href="https://actualites.fr/contact/?objet=professionnel&amp;fiche=radar-pilote">Demander un pilote</a></p>
+</div></section>
+
+<section class="band rd-method"><div class="in">
+  <h2>Méthode, sources et limites</h2>
+  <p><strong>Documents officiels</strong> : SEC EDGAR (sociétés déposant auprès du régulateur américain). Les documents sont signalés, jamais commentés ni interprétés.</p>
+  <p><strong>Identité juridique</strong> : GLEIF, données sous licence CC0. Un LEI n’est affiché que si la raison sociale et le pays correspondent exactement ; sinon la fiche indique « non confirmé ».</p>
+  <p><strong>Attention médiatique</strong> : métadonnées du <a href="https://www.gdeltproject.org/">GDELT Project</a>. Le nombre d’articles des dernières 24 heures est comparé à la moyenne quotidienne des six jours précédents. Les titres et liens ne sont pas vérifiés et appartiennent à leurs éditeurs. Cet indicateur mesure une attention médiatique : ce n’est ni une donnée de marché ni un conseil en investissement.</p>
+  <p><strong>Fortunes</strong> : classement Forbes 2026 (données au 1er mars 2026), repris des fiches Actualites.fr.</p>
+  <p>Signaler une erreur : <a href="https://actualites.fr/contact/?objet=correction">formulaire de correction</a>.</p>
+</div></section>
+</main>
+<footer class="rd-foot"><div class="in"><p>Actualites.fr, édité par DeepSci Labs · <a href="https://actualites.fr/methodologie/">Méthodologie</a> · Données : GDELT Project, SEC EDGAR, GLEIF (CC0)</p></div></footer>
+</body>
+</html>

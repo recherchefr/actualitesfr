@@ -1,0 +1,88 @@
+# Collecte horaire : SEC (dépôts, Form 4 du portefeuille et du marché américain), GLEIF, GDELT, X si activé.
+# Aucun serveur, aucun KV : l'état et les vues publiques sont publiés sur la branche orpheline « donnees »,
+# en un seul commit remplacé à chaque passage. Le déclencheur horaire exécute le code de main.
+name: Collecte horaire
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Code
+        uses: actions/checkout@v4
+        with:
+          path: code
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Tests hors ligne
+        working-directory: code
+        run: npm test
+
+      - name: État précédent (branche donnees)
+        run: |
+          git init -q data
+          cd data
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin donnees; then
+            git checkout -q FETCH_HEAD -- .
+            echo "État restauré."
+          else
+            echo "Première exécution : aucun état précédent."
+          fi
+
+      - name: Collecte
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'Actualites.fr Intelligence contact@actualites.fr' }}
+          INSIDER_MAX_DOCS: ${{ vars.INSIDER_MAX_DOCS }}
+          INSIDER_MARKET: ${{ vars.INSIDER_MARKET }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          X_MONTHLY_BUDGET_USD: ${{ vars.X_MONTHLY_BUDGET_USD }}
+        run: node code/collect.mjs --state data
+
+      - name: Publication sur la branche donnees
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd data
+          test -f public/status.json || { echo "Rien à publier."; exit 0; }
+          cp ../code/docs/branche-donnees.md README.md
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Collecte du $(date -u +%Y-%m-%dT%H:%MZ)"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push -q -f origin HEAD:refs/heads/donnees
+          echo "Publié."
+
+      - name: Résumé
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const f = "data/public/status.json";
+            if (!fs.existsSync(f)) { console.log("Pas de statut."); process.exit(0); }
+            const s = JSON.parse(fs.readFileSync(f, "utf8"));
+            const run = s.recentRuns.at(-1) || {};
+            const lines = ["### Collecte du " + s.lastAttempt, "", "| Source | Statut | Succès | Erreurs | Ignorées | Dernière erreur |", "|---|---|---|---|---|---|"];
+            for (const [id, h] of Object.entries(s.sources)) lines.push(`| ${id} | ${h.status} | ${h.ok} | ${h.errors} | ${h.skipped} | ${(h.lastError || "").replace(/\|/g, "/")} |`);
+            lines.push("", `Ajouts : ${JSON.stringify(run.added || {})} · requêtes : ${run.requests} · durée : ${Math.round((run.durationMs || 0) / 1000)} s`);
+            if (run.issues?.length) lines.push("", "Points à contrôler :", ...run.issues.map(i => "- " + i));
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            console.log(lines.join("\n"));
+          '
