@@ -60,7 +60,7 @@ Journal (entrée la plus récente en premier).
 - Commits : PR #9 `28814e7` (`lib/journal.mjs`, `lib/marches.mjs`, `site/assets/salle.mjs`, home refaite, marque, lettre avec Wall Street d'abord).
 - Tests exécutés : `npm test` → 60 réussis, 0 échec (local) ; CI GitHub sur PR #9 : 60 réussis, 0 échec, 0 ignoré.
 - Sources vérifiées : NYSE « Holidays & Trading Hours » (jours fériés et clôtures à 13 h 2026-2027, séance 9 h 30 à 16 h) ; Euronext, calendrier 2026 et 2027 (colonne Paris) ; heure de clôture des demi-séances (14 h 05) tirée d'un calendrier tiers, Euronext ne la publie que sur son portail clients.
-- Collecte réelle : oui, 20:44 UTC (déclenchée après la fusion) : SEC 319 appels OK, 0 erreur ; AMF OK ; 176 nouvelles opérations ; `journal.json` publié (120 entrées : 71 ventes, 43 achats, 5 autres, 1 écartée). Le 429 SEC de 19:27 ne s'est pas reproduit.
+- Collecte réelle : oui, 20:44 UTC (déclenchée après la fusion) : SEC 319 appels OK, 0 erreur ; AMF OK ; 176 nouvelles opérations ; `journal.json` publié (120 entrées : 71 ventes, 43 achats, 5 autres, 1 écartée). Le 429 SEC de 19:27 ne s'est pas reproduit. Correctif de PR #4 constaté en réel : index EDGAR des 2, 3 et 4 déc. lus (870, 1 188 et 526 dépôts ; 610, 1 182 et 525 restant à lire, 300 par passage).
 - Déploiement constaté : aperçu de l'artefact privé republié en entier (marque dans toutes les pages) ; GitHub Pages toujours à activer.
 - Coûts et quotas : aucun.
 - Prochaine priorité : lettre du 10 déc. ; formulaires 144 (intentions de vente, Wall Street) et 13D/13G.
