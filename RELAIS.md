@@ -9,7 +9,7 @@ Journal (entrée la plus récente en premier).
 |---|---|
 | Dépôt | `recherchefr/actualitesfr`, public, créé le 9 déc. 2026 par le porteur du projet. Import initial du moteur, du site et des docs depuis `verityWt/actualites-milliards` (dossier `intelligence/`, branche `intelligence-v1`), sans l'historique de l'ancien site. |
 | Tests | `npm test` : 54 réussis, 0 échec, 0 ignoré (9 déc., environnement Claude et CI GitHub sur PR #5). |
-| Collecte | Workflow `collect.yml` horaire (cron :17) vers la branche `donnees`, exécutions réelles constatées le 9 déc. (17:35, 17:43, 17:55, 18:05 UTC). GDELT : budget de 8 appels par exécution et pause de 3 h après un 429 (constaté à 18:05 : pause jusqu'à 21:05 UTC). Index EDGAR des 2 à 4 déc. en erreur avant le correctif de PR #4 : relus automatiquement 3 h après (à constater). |
+| Collecte | Workflow `collect.yml` horaire (cron :17) vers la branche `donnees`, exécutions réelles constatées le 9 déc. (17:35, 17:43, 17:55, 18:05 UTC à la main ; 19:27 UTC première exécution planifiée constatée). À 19:27 la SEC a répondu 429 dès le premier appel (12 appels ignorés par le coupe-circuit) : à surveiller, l'adresse partagée de GitHub Actions peut être limitée par la SEC. GDELT : budget de 8 appels par exécution et pause de 3 h après un 429 (constaté à 18:05 : pause jusqu'à 21:05 UTC). Index EDGAR des 2 à 4 déc. en erreur avant le correctif de PR #4 : relus automatiquement 3 h après (à constater). |
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
 | AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
 | Site | Home v2 corrigée (Wendel : remise d'actions de performance, pas un achat). Pages générées depuis la branche `donnees` (PR #5) : `societe/<slug>/`, `dirigeant/<slug>/`, annuaires `societes/` et `dirigeants/`, lettre du matin `lettre/<date>/` (HTML et Markdown) et archive `lettre/`. Workflow Pages : reconstruit après chaque collecte ; tant que Pages n'est pas activé, construit sans déployer (constaté le 9 déc., run 48373528093 : 151 sociétés, 305 déclarants, déploiement ignoré). Aperçu complet publié sur l'artefact privé du porteur du projet. |
@@ -30,7 +30,7 @@ Journal (entrée la plus récente en premier).
 
 ## Priorités
 
-1. Constater la première lettre arrêtée (10 déc., après 05:00 UTC) et la relecture des index EDGAR des 2 à 4 déc.
+1. Constater la première lettre arrêtée (10 déc., après 05:00 UTC) et la relecture des index EDGAR des 2 à 4 déc. Si la SEC répond encore 429 depuis GitHub Actions : pause courte et reprise à l'exécution suivante plutôt qu'échec, comme pour GDELT.
 2. Schedule 13D et 13G, formulaire 144 (intentions de vente : signal de liquidité avant la vente).
 3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
 4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
@@ -53,6 +53,16 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 20:20 UTC, Claude (Opus 5.5) : identité vert bouteille et or
+- Demande du porteur du projet : « des couleurs de winners, un design plus pro ».
+- Commits : PR #7 `7c19a30` (home, pages générées et Radar : vert bouteille, or, Bodoni Moda et Archivo hébergées sur le site, chiffres de la collecte en direct sur la home ; variables CSS du Radar rétablies).
+- Tests exécutés : `npm test` → 54 réussis, 0 échec (local) ; CI GitHub sur PR #7 : 54 réussis, 0 échec, 0 ignoré.
+- Contrôle visuel : captures 1280 px et 390 px de la home, d'une page société, de la lettre et du Radar ; aucun débordement horizontal, polices chargées.
+- Collecte réelle : première exécution planifiée constatée à 19:27 UTC ; SEC 429 sur cette exécution (voir état courant).
+- Déploiement constaté : aperçu de l'artefact privé mis à jour (home, styles, polices). GitHub Pages toujours à activer.
+- Coûts et quotas : aucun.
+- Prochaine priorité : lettre du 10 déc. et comportement de la SEC depuis GitHub Actions.
 
 ### 2026-12-09 18:25 UTC, Claude (Opus 5.5) : index EDGAR réparé, GDELT sous budget, pages et lettre du matin
 - Commits : PR #4 `8f6b962` (index EDGAR à en-tête sur deux lignes, GDELT sous budget avec pause) ; PR #5 `f278ad2` (pages sociétés et dirigeants, lettre du matin, lecture prudente renforcée, proches non nommés).
