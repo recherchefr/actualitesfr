@@ -227,11 +227,12 @@ test('échec total : vues précédentes conservées, statut signalé ; SEC désa
   const { anyOk, summary } = await runCollection({ stateDir: dir, nowIso: NOW, client: failing, portfolioFile, env: {} });
   assert.equal(anyOk, false);
   assert.equal(summary.sources.sec.status, 'desactive');
-  assert.equal(calls, 2);
+  assert.equal(calls, 3, 'GDELT, GLEIF et liste AMF, puis coupe-circuits');
   await assert.rejects(access(path.join(dir, 'public/latest.json')));
   const status = JSON.parse(await readFile(path.join(dir, 'public/status.json'), 'utf8'));
   assert.equal(status.ok, false);
   assert.equal(status.sources.gdelt.status, 'erreur');
+  assert.equal(status.sources.amf.status, 'erreur');
   assert.ok(!validSecUserAgent('Sans contact'));
   assert.ok(validSecUserAgent('Actualites.fr Intelligence contact@example.org'));
 });

@@ -33,6 +33,16 @@
       "cost": "0 €"
     },
     {
+      "id": "amf",
+      "name": "AMF, base BDIF : déclarations des dirigeants (type DD)",
+      "status": "active",
+      "use": "Opérations des dirigeants et personnes liées sur les titres des sociétés cotées en France (article 19 du règlement abus de marché, article L. 621-18-2 du code monétaire et financier) : déclarant, fonction, nature, lieu, prix, volume, dates d'opération et de réception, commentaires.",
+      "license": "Informations publiées par l'AMF, autorité publique, dans le cadre de sa mission de publication. Conditions de réutilisation à confirmer (mentions légales du site de l'AMF). Les déclarations contiennent des données personnelles : réutilisation limitée à la fonction et aux opérations publiées.",
+      "termsUrl": "https://bdif.amf-france.org/fr",
+      "limits": "Liste : https://bdif.amf-france.org/back/api/v1/informations?TypesInformation=DD (100 par page) ; documents PDF convertis par pdftotext. Cadence locale d'une requête par seconde ; 60 déclarations au plus par exécution (AMF_MAX_DOCS) ; désactivable (AMF=0). Un tiers signale un blocage possible des adresses IP non françaises : à surveiller dans le statut de collecte.",
+      "cost": "0 €"
+    },
+    {
       "id": "gleif",
       "name": "GLEIF, API LEI",
       "status": "active",
