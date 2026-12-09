@@ -32,6 +32,7 @@ if (!/<footer[\s\S]*?<\/footer>/.test(html)) throw new Error('pied de page de la
 writeFileSync(home, html.replace(/<footer[\s\S]*?<\/footer>/, footer('')));
 
 let state = {};
+let status = null;
 let letters = [];
 let nowIso = new Date().toISOString();
 if (DATA) {
@@ -45,11 +46,14 @@ if (DATA) {
       ? readdirSync(lettersDir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => json(path.join(lettersDir, f)))
       : [];
     const statusFile = path.join(DATA, 'public/status.json');
-    nowIso = (existsSync(statusFile) && json(statusFile).lastAttempt) || nowIso;
+    status = existsSync(statusFile) ? json(statusFile) : null;
+    nowIso = status?.lastAttempt || nowIso;
   }
 }
 const { files, stats } = buildSite({
-  state, letters, nowIso,
+  state, letters, nowIso, status,
+  // Adresse du Worker du formulaire de contact (variable du dépôt CONTACT_ENDPOINT, voir .github/workflows/contact.yml).
+  contactEndpoint: process.env.CONTACT_ENDPOINT || null,
   portfolio: json(path.join(ROOT, 'config/portfolio.json')),
   billionaires: await loadBillionaires(path.join(ROOT, 'data/forbes2026-top200.psv')),
   forbes: loadForbes(readFileSync(path.join(ROOT, 'data/forbes2026-top200.psv'), 'utf8'), readFileSync(path.join(ROOT, 'data/milliardaires-groupes.psv'), 'utf8')),

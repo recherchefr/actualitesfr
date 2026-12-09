@@ -8,7 +8,7 @@ Journal (entrée la plus récente en premier).
 | Élément | État vérifié |
 |---|---|
 | Dépôt | `recherchefr/actualitesfr`, public, créé le 9 déc. 2026 par le porteur du projet. Import initial du moteur, du site et des docs depuis `verityWt/actualites-milliards` (dossier `intelligence/`, branche `intelligence-v1`), sans l'historique de l'ancien site. |
-| Tests | `npm test` : 74 réussis, 0 échec, 0 ignoré (9 déc. 21:40 UTC, environnement Claude ; CI GitHub verte sur PR #11). |
+| Tests | `npm test` : 85 réussis, 0 échec, 0 ignoré (9 déc. 22:10 UTC, environnement Claude). |
 | Collecte | Workflow `collect.yml` horaire (cron :17) vers la branche `donnees`, exécutions réelles constatées le 9 déc. (17:35, 17:43, 17:55, 18:05 UTC à la main ; 19:27 UTC première exécution planifiée constatée). À 19:27 la SEC a répondu 429 dès le premier appel (12 appels ignorés par le coupe-circuit) : à surveiller, l'adresse partagée de GitHub Actions peut être limitée par la SEC. GDELT : budget de 8 appels par exécution et pause de 3 h après un 429 (constaté à 18:05 : pause jusqu'à 21:05 UTC). Index EDGAR des 2 à 4 déc. en erreur avant le correctif de PR #4 : relus automatiquement 3 h après (à constater). |
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
 | AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
@@ -16,9 +16,11 @@ Journal (entrée la plus récente en premier).
 | Site | Home v2 corrigée (Wendel : remise d'actions de performance, pas un achat). Pages générées depuis la branche `donnees` (PR #5) : `societe/<slug>/`, `dirigeant/<slug>/`, annuaires `societes/` et `dirigeants/`, lettre du matin `lettre/<date>/` (HTML et Markdown) et archive `lettre/`. Workflow Pages : reconstruit après chaque collecte ; tant que Pages n'est pas activé, construit sans déployer (constaté le 9 déc., run 48373528093 : 151 sociétés, 305 déclarants, déploiement ignoré). Aperçu complet publié sur l'artefact privé du porteur du projet. |
 | Lettre du matin | Arrêtée par la collecte dans `public/lettres/<date>.json` au premier passage après 6 h (Paris) chaque jour ouvré, jamais réécrite ; attente jusqu'à 10 h si SEC ou AMF en retard, puis publication avec avertissement. Première lettre attendue le 10 déc. 2026 (à constater). Aucun envoi par e-mail. |
 | Lecture prudente | Requalifiés : achats automatiques ESPP, réinvestissement de dividendes, plan retraite (sortis des achats et des achats groupés : les 30 « acheteurs » TSMC du 9 déc. étaient l'ESPP) ; signalés : ventes pour régler l'impôt, date d'opération postérieure à la déclaration (Eramet). Proches d'un dirigeant (personnes physiques) : nom non repris, aucune page. |
-| Élus américains | Chambre des représentants (STOCK Act) branchée (PR #11) : index annuel du Clerk relu toutes les 6 h, rapports PTR des 60 derniers jours, 25 par passage. Constaté en production le 9 déc. à 21:21 UTC : 26 appels sans erreur, 20 rapports lus, 5 sur papier signalés, 152 opérations dans `public/congres.json`. Page `elus/` et section de la home. Sénat non couvert (site soumis à acceptation de conditions d'utilisation : décision du porteur du projet). Partie gratuite uniquement (5 U.S.C. § 13107(c)). |
+| Élus américains | Chambre des représentants (PR #11) et Sénat (PR #14). Chambre : index du Clerk relu toutes les 6 h, rapports PTR des 60 derniers jours, 25 par passage ; constaté en production le 9 déc. à 21:21 UTC (20 rapports, 152 opérations, 5 papier). Sénat : site eFD, conditions d'utilisation acceptées au nom du projet par son porteur le 9 déc. 2026 ; session, liste des PTR reçus depuis 60 jours, 20 rapports par passage ; validé en réel depuis l'environnement Claude le 9 déc. à 22:02 UTC (19 appels sans erreur, 17 rapports, 156 opérations), pas encore constaté en production. L'État du sénateur n'est pas donné par la liste eFD. Partie gratuite uniquement (5 U.S.C. § 13107(c)). |
 | Milliardaires | Page `milliardaires/` : 200 fortunes Forbes 2026, 32 reliées par CIK relevé le 9 déc. sur les pages « Ownership » de la SEC, 3 familles par règle AMF (LVMH, L'Oréal, Kering), 31 groupes cotés suivis (`config/milliardaires.json`). Déclarations conjointes (fonds Blackstone, Berkshire) et détention indirecte signalées. Collecte : lignes de ces personnes et groupes gardées 400 jours (portée `milliardaire`, 10 lignes requalifiées constatées à 21:21 UTC). |
-| Pied de page et pages légales | Pied de page commun (home injectée au build, pages) ; pages `a-propos/`, `methode/`, `sources/`, `corrections/`, `mentions-legales/`, `cgu/`, `confidentialite/`, adaptées de `legal.json` de l'ancien site. Directeur de la publication : « Pierre Thoney », orthographe confirmée par le porteur du projet le 9 déc. 2026 (22:41, heure de Bruxelles). |
+| Pied de page et pages légales | Pied de page commun (home injectée au build, pages) ; pages `a-propos/`, `methode/`, `sources/`, `corrections/`, `mentions-legales/`, `cgu/`, `confidentialite/`, adaptées de `legal.json` de l'ancien site. Directeur de la publication : « Pierre Thoney », orthographe confirmée par le porteur du projet le 9 déc. 2026 (22:41, heure de Bruxelles). Adresse électronique retirée du pied de page et des pages (demande du porteur du projet, 9 déc.) : formulaire `contact/` à la place ; adresse conservée dans les mentions légales seules (LCEN, art. 19 : adresse électronique de l'éditeur exigée pour une activité de commerce électronique). |
+| Formulaire de contact | Page `contact/` (objet, coordonnées professionnelles, consentement, pot de miel, délai minimal). Worker Cloudflare et base D1 prêts (`worker/contact/`, tests sur le schéma réel), déploiement par `.github/workflows/contact.yml` : **non déployé**, secrets à fournir par le porteur du projet (voir `worker/contact/LISEZMOI.md`). En attendant, le formulaire prépare le message dans la messagerie du visiteur. |
+| Intelligence Pro | Page `intelligence/` : statut honnête par fonction (disponible, en préparation, prévu), cas d'usage, couverture relevée au build (sociétés, déclarants, documents lus, rapports d'élus, fortunes reliées, état des sources), garde-fous, offres ; appel « Demander une démonstration » vers `contact/?objet=pro`. Reprend l'esprit de /intelligence/ de l'ancien site, qui reste en ligne et intact. |
 | X | Désactivé (pas de compte développeur ni de budget). |
 | Coûts | 0 € constaté. |
 | Ancien dépôt | `verityWt/actualites-milliards` : 6 commits locaux de Claude jamais poussés (jeton invalide). Leur contenu est repris ici ; l'ancien dépôt n'est plus la source de vérité du chantier. |
@@ -31,8 +33,7 @@ Journal (entrée la plus récente en premier).
 4. Outil de lettre d'information (offre gratuite) et adresse d'expédition.
 5. Bascule du domaine actualites.fr vers ce site (et compte Cloudflare) : plus tard, sur validation.
 6. Avis juridique : RGPD pour l'offre Pro ; élus américains.
-7. Mentions légales : confirmer l'usage public de contact@actualites.fr ; numéro de téléphone de l'hébergeur GitHub non repris faute de source officielle.
-8. Sénat américain : son site (efdsearch.senate.gov) impose d'accepter des conditions d'utilisation avant tout accès. Accepter ces conditions au nom du projet est une décision du porteur du projet.
+7. Formulaire de contact : fournir les secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (compte Cloudflare du projet), `CONTACT_SALT`, `CONTACT_ADMIN_TOKEN`, lancer le workflow « Formulaire de contact », puis créer la variable `CONTACT_ENDPOINT`. Numéro de téléphone de l'hébergeur GitHub non repris faute de source officielle.
 
 ## Priorités
 
@@ -41,7 +42,7 @@ Journal (entrée la plus récente en premier).
 3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
 4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
 5. FSMA (Belgique).
-6. 13F trimestriel ; Sénat américain si le porteur du projet accepte les conditions d'accès.
+6. 13F trimestriel ; État des sénateurs (liste eFD par État, une fois par semaine).
 7. X Spaces et publications, derrière le plafond budgétaire.
 
 ## Modèle d'entrée de relais
@@ -59,6 +60,17 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 22:10 UTC, Claude (Opus 5.5) : Sénat, formulaire de contact, Intelligence Pro
+- Demandes du porteur du projet (22:49 heure de Bruxelles) : remplacer l'adresse contact@actualites.fr par un formulaire très professionnel ; accepter au nom du projet les conditions d'accès du site du Sénat (« oui ») ; garder l'esprit de https://actualites.fr/intelligence/ qui « fait sérieux ».
+- Fait : `lib/senat.mjs` (accord, liste, rapports, papier signalé), `lib/net.mjs` (`send` : POST, cookies, redirection sur demande), étape 6 ter de la collecte ; `worker/contact/` + `.github/workflows/contact.yml` + `lib/contact.mjs` ; `lib/intelligence.mjs` ; pied de page et pages légales renvoyant au formulaire ; navigation « Intelligence Pro » ; appel de l'offre pro « Demander une démonstration ».
+- Tests exécutés : `npm test` → 85 réussis, 0 échec (dont `test/senat.test.mjs` 5 sur fixtures réelles, `test/contact.test.mjs` 4 sur le schéma SQL réel).
+- Collecte réelle : Sénat validé depuis l'environnement Claude (19 appels, 0 erreur, 17 rapports, 156 opérations) ; production à constater après fusion.
+- Vérifications : page /intelligence/ de l'ancien site lue le 9 déc. (statut honnête des fonctions, « aucune alerte n'est actuellement envoyée », transparence de couverture) ; LCEN art. 19 : adresse électronique exigée pour une activité de commerce électronique, d'où son maintien dans les mentions légales seules.
+- Déploiement constaté : non (GitHub Pages inactif ; Worker du formulaire non déployé faute de secrets).
+- Coûts et quotas : aucun.
+- Non fait / bloqué : Worker du formulaire (secrets) ; État des sénateurs ; e-mail de notification des messages (non prévu sans accord).
+- Prochaine priorité : constater le Sénat en production et la lettre du 10 déc. ; formulaire 144.
 
 ### 2026-12-09 21:45 UTC, Claude (Opus 5.5) : directeur de la publication
 - Demande du porteur du projet : écrire « Pierre Thoney » dans les mentions légales.

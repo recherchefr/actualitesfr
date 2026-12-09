@@ -40,6 +40,10 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           if git fetch -q --depth 1 origin donnees; then git checkout -q FETCH_HEAD -- . && echo "Données récupérées."; else echo "Pas encore de données."; fi
       - name: Construction
+        env:
+          # Adresse du Worker du formulaire de contact (variable du dépôt, fixée après le premier déploiement de
+          # .github/workflows/contact.yml). Absente : le formulaire prépare le message dans la messagerie du visiteur.
+          CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
         run: node scripts/build.mjs --data "$RUNNER_TEMP/donnees"
       - name: Pages activé ?
         id: pages

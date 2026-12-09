@@ -50,7 +50,7 @@ async function getJSON(name) {
   return response.json();
 }
 
-const SOURCE_NAMES = { sec: 'SEC EDGAR', amf: 'AMF (BDIF)', house: 'Chambre des représentants (élus)', gleif: 'GLEIF', gdelt: 'GDELT', x: 'X' };
+const SOURCE_NAMES = { sec: 'SEC EDGAR', amf: 'AMF (BDIF)', house: 'Chambre des représentants (élus)', senate: 'Sénat (élus)', gleif: 'GLEIF', gdelt: 'GDELT', x: 'X' };
 const STATUS_NAMES = { ok: 'opérationnelle', partiel: 'partielle', erreur: 'en erreur', desactive: 'désactivée', inactif: 'sans appel', pause: 'en pause (limite de requêtes)' };
 
 function renderStatus(view, status) {
