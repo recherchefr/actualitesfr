@@ -50,8 +50,8 @@ async function getJSON(name) {
   return response.json();
 }
 
-const SOURCE_NAMES = { gdelt: 'GDELT', sec: 'SEC EDGAR', gleif: 'GLEIF', x: 'X' };
-const STATUS_NAMES = { ok: 'opérationnelle', partiel: 'partielle', erreur: 'en erreur', desactive: 'désactivée', inactif: 'sans appel' };
+const SOURCE_NAMES = { sec: 'SEC EDGAR', amf: 'AMF (BDIF)', gleif: 'GLEIF', gdelt: 'GDELT', x: 'X' };
+const STATUS_NAMES = { ok: 'opérationnelle', partiel: 'partielle', erreur: 'en erreur', desactive: 'désactivée', inactif: 'sans appel', pause: 'en pause (limite de requêtes)' };
 
 function renderStatus(view, status) {
   const box = $('rd-status');

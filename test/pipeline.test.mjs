@@ -243,3 +243,51 @@ test('rendu : vue minimale sans données', () => {
   assert.match(bulletinHTML(view), /Aucun document collecté/);
   assert.match(atomFeed(view, { selfUrl: 'https://example.org/f', siteUrl: 'https://example.org/' }), /<feed/);
 });
+
+test('GDELT : budget d’appels par exécution, sociétés les moins fraîches d’abord, pause après un 429', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'intel-'));
+  const file = path.join(dir, 'portfolio.json');
+  // Portefeuille fictif de 5 sociétés sans CIK (logique de budget seule).
+  await writeFile(file, JSON.stringify({ version: 1, companies: ['a', 'b', 'c', 'd', 'e'].map(id => (
+    { id, name: id.toUpperCase(), legalName: id.toUpperCase() + ' SA', country: 'FR', sector: 'Test', gdeltQuery: 'q' + id, billionaires: [] })) }));
+  const asked = [];
+  let limited = false;
+  const client = fakeClient([
+    ['api.gleif.org', () => ({ data: [] })],
+    ['bdif.amf-france.org', () => ({ hits: [] })],
+    ['api.gdeltproject.org', url => {
+      const q = new URL(url).searchParams;
+      asked.push(q.get('mode') + ':' + q.get('query'));
+      if (limited) throw Object.assign(new Error('HTTP 429'), { code: 'http_429' });
+      return q.get('mode') === 'artlist' ? { articles: [] } : timeline;
+    }],
+  ]);
+  const env = { GDELT_MAX_CALLS: '4', AMF: '0' };
+  await runCollection({ stateDir: dir, nowIso: NOW, client, portfolioFile: file, env });
+  assert.deepEqual(asked, ['artlist:qa', 'timelinevolraw:qa', 'artlist:qb', 'timelinevolraw:qb']);
+
+  // Deuxième passage une heure plus tard : les sociétés jamais servies passent d'abord, volume non redemandé avant 6 h.
+  asked.length = 0;
+  await runCollection({ stateDir: dir, nowIso: new Date(now + HOUR).toISOString(), client, portfolioFile: file, env });
+  assert.deepEqual(asked, ['artlist:qc', 'timelinevolraw:qc', 'artlist:qd', 'timelinevolraw:qd']);
+
+  // 429 : coupe-circuit immédiat, pause de 3 h, aucun appel pendant la pause, statut « pause » publié.
+  asked.length = 0;
+  limited = true;
+  const third = await runCollection({ stateDir: dir, nowIso: new Date(now + 2 * HOUR).toISOString(), client, portfolioFile: file, env });
+  assert.deepEqual(asked, ['artlist:qe']);
+  assert.equal(third.summary.sources.gdelt.status, 'erreur');
+  assert.equal(third.summary.sources.gdelt.pausedUntil, new Date(now + 5 * HOUR).toISOString());
+  asked.length = 0;
+  limited = false;
+  const fourth = await runCollection({ stateDir: dir, nowIso: new Date(now + 3 * HOUR).toISOString(), client, portfolioFile: file, env });
+  assert.deepEqual(asked, []);
+  assert.equal(fourth.summary.sources.gdelt.status, 'pause');
+  const status = JSON.parse(await readFile(path.join(dir, 'public/status.json'), 'utf8'));
+  assert.equal(status.sources.gdelt.status, 'pause');
+  assert.match(status.sources.gdelt.lastError, /429/);
+  // Pause écoulée : la collecte reprend, en commençant par la société en échec.
+  asked.length = 0;
+  await runCollection({ stateDir: dir, nowIso: new Date(now + 6 * HOUR).toISOString(), client, portfolioFile: file, env });
+  assert.equal(asked[0], 'artlist:qe');
+});
