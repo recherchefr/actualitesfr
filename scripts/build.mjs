@@ -17,6 +17,8 @@ rmSync(OUT, { recursive: true, force: true });
 cpSync(path.join(ROOT, 'site'), OUT, { recursive: true });
 mkdirSync(path.join(OUT, 'radar/lib'), { recursive: true });
 for (const file of ['render.mjs', 'signals.mjs']) copyFileSync(path.join(ROOT, 'lib', file), path.join(OUT, 'radar/lib', file));
+// Horloge des marchés partagée avec la home (site/assets/salle.mjs l'importe depuis assets/).
+copyFileSync(path.join(ROOT, 'lib/marches.mjs'), path.join(OUT, 'assets/marches.mjs'));
 writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 if (DATA) {

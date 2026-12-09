@@ -134,7 +134,7 @@ test('AMF : liste BDIF et PDF réels, lecture, section France du bulletin, décl
   const md = await readFile(path.join(dir, 'public/bulletin.md'), 'utf8');
   assert.match(md, /Qui achète, qui vend \(dirigeants en France, AMF/);
   assert.match(md, /13\s861\s445\s€\*\* · L'AIR LIQUIDE · BENOIT POTIER/);
-  assert.ok(!md.includes('—'));
+  assert.ok(!md.includes('\u2014'));
   const before = pdfs.length;
   await runCollection({ stateDir: dir, nowIso: '2026-12-09T19:00:00Z', client, portfolioFile, env: { INSIDER_MARKET: '0' } });
   assert.equal(pdfs.length, before, 'déclarations déjà lues non retéléchargées');
