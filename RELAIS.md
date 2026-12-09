@@ -12,6 +12,7 @@ Journal (entrée la plus récente en premier).
 | Collecte | Workflow `collect.yml` horaire (cron :17) vers la branche `donnees`, exécutions réelles constatées le 9 déc. (17:35, 17:43, 17:55, 18:05 UTC à la main ; 19:27 UTC première exécution planifiée constatée). À 19:27 la SEC a répondu 429 dès le premier appel (12 appels ignorés par le coupe-circuit) : à surveiller, l'adresse partagée de GitHub Actions peut être limitée par la SEC. GDELT : budget de 8 appels par exécution et pause de 3 h après un 429 (constaté à 18:05 : pause jusqu'à 21:05 UTC). Index EDGAR des 2 à 4 déc. en erreur avant le correctif de PR #4 : relus automatiquement 3 h après (à constater). |
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
 | AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
+| Marque et home | Nom du site : Actualites.fr (sans accent), sous-titre « Actualités financières » (demande du porteur du projet, 9 déc.). Home : bandeau d'état en direct, salle de scan (comptes à rebours marchés, scan, lettre ; radar des opérations sur 7 jours ; journal du dernier passage), Wall Street avant Paris. Calendriers NYSE et Euronext Paris 2026 et 2027 dans `lib/marches.mjs`, à prolonger fin 2027. |
 | Site | Home v2 corrigée (Wendel : remise d'actions de performance, pas un achat). Pages générées depuis la branche `donnees` (PR #5) : `societe/<slug>/`, `dirigeant/<slug>/`, annuaires `societes/` et `dirigeants/`, lettre du matin `lettre/<date>/` (HTML et Markdown) et archive `lettre/`. Workflow Pages : reconstruit après chaque collecte ; tant que Pages n'est pas activé, construit sans déployer (constaté le 9 déc., run 48373528093 : 151 sociétés, 305 déclarants, déploiement ignoré). Aperçu complet publié sur l'artefact privé du porteur du projet. |
 | Lettre du matin | Arrêtée par la collecte dans `public/lettres/<date>.json` au premier passage après 6 h (Paris) chaque jour ouvré, jamais réécrite ; attente jusqu'à 10 h si SEC ou AMF en retard, puis publication avec avertissement. Première lettre attendue le 10 déc. 2026 (à constater). Aucun envoi par e-mail. |
 | Lecture prudente | Requalifiés : achats automatiques ESPP, réinvestissement de dividendes, plan retraite (sortis des achats et des achats groupés : les 30 « acheteurs » TSMC du 9 déc. étaient l'ESPP) ; signalés : ventes pour régler l'impôt, date d'opération postérieure à la déclaration (Eramet). Proches d'un dirigeant (personnes physiques) : nom non repris, aucune page. |
@@ -31,7 +32,7 @@ Journal (entrée la plus récente en premier).
 ## Priorités
 
 1. Constater la première lettre arrêtée (10 déc., après 05:00 UTC) et la relecture des index EDGAR des 2 à 4 déc. Si la SEC répond encore 429 depuis GitHub Actions : pause courte et reprise à l'exécution suivante plutôt qu'échec, comme pour GDELT.
-2. Schedule 13D et 13G, formulaire 144 (intentions de vente : signal de liquidité avant la vente).
+2. Formulaire 144 (intentions de vente à Wall Street : signal de liquidité avant la vente), puis Schedule 13D et 13G.
 3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
 4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
 5. FSMA (Belgique).
@@ -53,6 +54,16 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 20:50 UTC, Claude (Opus 5.5) : scan visible, Wall Street en avant, journal d'analyse
+- Demandes du porteur du projet : nom Actualites.fr sans accent, préciser « actualités financières », mettre Wall Street en avant, montrer le scan et l'analyse (scans en cours, radar, comptes à rebours, infos qui se mettent à jour).
+- Commits : PR #9 `28814e7` (`lib/journal.mjs`, `lib/marches.mjs`, `site/assets/salle.mjs`, home refaite, marque, lettre avec Wall Street d'abord).
+- Tests exécutés : `npm test` → 60 réussis, 0 échec (local) ; CI GitHub sur PR #9 : 60 réussis, 0 échec, 0 ignoré.
+- Sources vérifiées : NYSE « Holidays & Trading Hours » (jours fériés et clôtures à 13 h 2026-2027, séance 9 h 30 à 16 h) ; Euronext, calendrier 2026 et 2027 (colonne Paris) ; heure de clôture des demi-séances (14 h 05) tirée d'un calendrier tiers, Euronext ne la publie que sur son portail clients.
+- Collecte réelle : oui, 20:44 UTC (déclenchée après la fusion) : SEC 319 appels OK, 0 erreur ; AMF OK ; 176 nouvelles opérations ; `journal.json` publié (120 entrées : 71 ventes, 43 achats, 5 autres, 1 écartée). Le 429 SEC de 19:27 ne s'est pas reproduit. Correctif de PR #4 constaté en réel : index EDGAR des 2, 3 et 4 déc. lus (870, 1 188 et 526 dépôts ; 610, 1 182 et 525 restant à lire, 300 par passage).
+- Déploiement constaté : aperçu de l'artefact privé republié en entier (marque dans toutes les pages) ; GitHub Pages toujours à activer.
+- Coûts et quotas : aucun.
+- Prochaine priorité : lettre du 10 déc. ; formulaires 144 (intentions de vente, Wall Street) et 13D/13G.
 
 ### 2026-12-09 20:20 UTC, Claude (Opus 5.5) : identité vert bouteille et or
 - Demande du porteur du projet : « des couleurs de winners, un design plus pro ».
