@@ -24,9 +24,10 @@ const EM_DASH = '—';
 
 test('Pied de page commun : rubriques, méthode, pages légales, éditeur, avertissements', () => {
   const f = footer('../');
-  for (const href of ['../elus/', '../milliardaires/', '../methode/', '../sources/', '../corrections/', '../mentions-legales/', '../cgu/', '../confidentialite/', '../a-propos/', 'mailto:contact@actualites.fr']) {
+  for (const href of ['../elus/', '../milliardaires/', '../methode/', '../sources/', '../corrections/', '../mentions-legales/', '../cgu/', '../confidentialite/', '../a-propos/', '../contact/', '../intelligence/']) {
     assert.ok(f.includes(`href="${href}"`), href);
   }
+  assert.ok(!f.includes('mailto:'), 'adresse remplacée par le formulaire');
   assert.match(f, /DeepSci Labs LLC/);
   assert.match(f, /ni un conseil en investissement ni une recommandation/);
   assert.match(f, /13107\(c\)/);
@@ -50,6 +51,45 @@ test('Pages institutionnelles : sept pages, éditeur, hébergeurs, limites d’u
   assert.ok(!pages['sources/index.html'].includes('X API'), 'source désactivée absente');
   assert.match(pages['corrections/index.html'], /Aucune correction publiée à ce jour/);
   for (const html of Object.values(pages)) assert.ok(!html.includes(EM_DASH));
+  // Adresse électronique seulement dans les mentions légales (LCEN) ; ailleurs, le formulaire.
+  for (const [p, html] of Object.entries(pages)) {
+    const n = (html.match(/mailto:contact@actualites\.fr/g) || []).length;
+    assert.equal(n, p === 'mentions-legales/index.html' ? 1 : 0, p);
+  }
+  assert.match(pages['corrections/index.html'], /href="\.\.\/contact\/\?objet=correction"/);
+  assert.match(pages['confidentialite/index.html'], /supprimées automatiquement au plus tard 12 mois/);
+});
+
+test('Contact : formulaire structuré, envoi en ligne si le Worker est fourni, messagerie sinon', async () => {
+  const { contactPage, validEndpoint } = await import('../lib/contact.mjs');
+  const sans = contactPage({});
+  assert.match(sans, /data-endpoint=""/);
+  assert.match(sans, /votre logiciel de messagerie s’ouvre/);
+  for (const v of ['pro', 'correction', 'reponse', 'donnees', 'presse', 'autre']) assert.match(sans, new RegExp(`name="objet" value="${v}"`));
+  assert.match(sans, /name="site_web"/);
+  assert.match(sans, /name="consentement" value="oui" required/);
+  const avec = contactPage({ endpoint: 'https://actualites-contact.exemple.workers.dev/contact' });
+  assert.match(avec, /data-endpoint="https:\/\/actualites-contact\.exemple\.workers\.dev\/contact"/);
+  assert.match(avec, /une référence vous est donnée/);
+  assert.equal(validEndpoint('javascript:alert(1)'), null);
+  assert.equal(validEndpoint('http://x.example/contact'), null);
+  assert.ok(!sans.includes(EM_DASH) && !avec.includes(EM_DASH));
+});
+
+test('Intelligence Pro : fonctions par statut, aucune alerte annoncée, couverture et état des sources', async () => {
+  const { intelligencePage, FONCTIONS } = await import('../lib/intelligence.mjs');
+  const html = intelligencePage({
+    couverture: { releve: '2026-12-09T21:21:56Z', societes: 318, declarants: 504, documentsSec: 1078, documentsAmf: 100, rapportsElus: 20, fortunes: 35 },
+    status: { sources: { sec: { status: 'ok', lastSuccess: '2026-12-09T21:21:56Z' }, senate: { status: 'erreur', lastSuccess: null } } },
+  });
+  assert.match(html, /Aucune alerte n’est envoyée aujourd’hui/);
+  assert.match(html, /En préparation, pas encore commercialisée/);
+  assert.match(html, /1\s078/);
+  assert.match(html, /etat-ok/);
+  assert.match(html, /etat-erreur/);
+  assert.match(html, /href="\.\.\/contact\/\?objet=pro"/);
+  assert.ok(FONCTIONS.some(([e, t]) => e === 'preparation' && /Alertes/.test(t)));
+  assert.ok(!html.includes(EM_DASH));
 });
 
 test('Élus : nom sans civilité, circonscription, fourchette légale', () => {
@@ -148,7 +188,7 @@ test('Build : le pied de page commun remplace celui de la home', () => {
     assert.equal((home.match(/<footer/g) || []).length, 1);
     assert.match(home, /class="pied"/);
     assert.match(home, /href="mentions-legales\/"/);
-    for (const p of ['elus/index.html', 'milliardaires/index.html', 'mentions-legales/index.html', 'methode/index.html']) assert.ok(existsSync(path.join(out, p)), p);
+    for (const p of ['elus/index.html', 'milliardaires/index.html', 'mentions-legales/index.html', 'methode/index.html', 'contact/index.html', 'intelligence/index.html']) assert.ok(existsSync(path.join(out, p)), p);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

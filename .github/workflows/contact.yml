@@ -1,0 +1,92 @@
+# Formulaire de contact : Worker Cloudflare (offre gratuite) et base D1, sans KV ni service payant.
+# Déployé par l'API Cloudflare avec curl, sans dépendance npm. Tant que les secrets ne sont pas fournis, ne fait
+# rien et l'indique (le formulaire du site prépare alors le message dans la messagerie du visiteur).
+# Secrets du dépôt attendus (Settings > Secrets and variables > Actions) :
+#   CLOUDFLARE_API_TOKEN   jeton limité au compte du projet : Workers Scripts (édition), D1 (édition)
+#   CLOUDFLARE_ACCOUNT_ID  identifiant du compte Cloudflare du projet
+#   CONTACT_SALT           chaîne aléatoire (empreinte quotidienne anti-abus, l'adresse IP n'est jamais conservée)
+#   CONTACT_ADMIN_TOKEN    chaîne aléatoire de 32 caractères au moins (lecture des messages par GET /messages)
+# Après le premier déploiement, reporter l'adresse affichée dans la variable du dépôt CONTACT_ENDPOINT.
+name: Formulaire de contact
+
+on:
+  push:
+    branches: [main]
+    paths: ['worker/contact/**', '.github/workflows/contact.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contact
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CONTACT_SALT: ${{ secrets.CONTACT_SALT }}
+      CONTACT_ADMIN_TOKEN: ${{ secrets.CONTACT_ADMIN_TOKEN }}
+      SCRIPT: actualites-contact
+      BASE: actualites-contact
+      ORIGINS: https://recherchefr.github.io,https://actualites.fr,https://www.actualites.fr
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secrets présents ?
+        id: ready
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ] || [ -z "$CONTACT_SALT" ] || [ ${#CONTACT_ADMIN_TOKEN} -lt 32 ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Formulaire de contact non déployé : secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CONTACT_SALT et CONTACT_ADMIN_TOKEN (32 caractères au moins) à fournir."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Base D1 (création si absente, schéma)
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT"
+          auth=(-H "Authorization: Bearer $CF_TOKEN")
+          id=$(curl -fsS "${auth[@]}" "$api/d1/database?name=$BASE" | jq -r --arg n "$BASE" '.result[] | select(.name == $n) | .uuid' | head -1)
+          if [ -z "$id" ]; then
+            id=$(curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api/d1/database" -d "{\"name\":\"$BASE\"}" | jq -r '.result.uuid')
+            echo "Base créée."
+          fi
+          echo "D1_ID=$id" >> "$GITHUB_ENV"
+          # Une requête par instruction du schéma (idempotent).
+          node -e '
+            const fs = require("fs");
+            const sql = fs.readFileSync("worker/contact/schema.sql", "utf8").replace(/--[^\n]*/g, "");
+            for (const s of sql.split(";").map(x => x.trim()).filter(Boolean)) console.log(JSON.stringify({ sql: s + ";" }));
+          ' | while IFS= read -r body; do
+            curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api/d1/database/$id/query" -d "$body" | jq -e '.success' > /dev/null
+          done
+          echo "Schéma appliqué."
+      - name: Worker (téléversement, sous-domaine workers.dev, purge quotidienne)
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT"
+          auth=(-H "Authorization: Bearer $CF_TOKEN")
+          jq -n --arg db "$D1_ID" --arg origins "$ORIGINS" --arg salt "$CONTACT_SALT" --arg admin "$CONTACT_ADMIN_TOKEN" '{
+            main_module: "index.mjs", compatibility_date: "2026-12-01",
+            bindings: [
+              { type: "d1", name: "DB", id: $db },
+              { type: "plain_text", name: "ALLOWED_ORIGINS", text: $origins },
+              { type: "secret_text", name: "SALT", text: $salt },
+              { type: "secret_text", name: "ADMIN_TOKEN", text: $admin }
+            ] }' > "$RUNNER_TEMP/metadata.json"
+          curl -fsS "${auth[@]}" -X PUT "$api/workers/scripts/$SCRIPT" \
+            -F "metadata=@$RUNNER_TEMP/metadata.json;type=application/json" \
+            -F "index.mjs=@worker/contact/index.mjs;filename=index.mjs;type=application/javascript+module" | jq -e '.success' > /dev/null
+          curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api/workers/scripts/$SCRIPT/subdomain" -d '{"enabled":true}' | jq -e '.success' > /dev/null
+          curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X PUT "$api/workers/scripts/$SCRIPT/schedules" -d '[{"cron":"23 3 * * *"}]' | jq -e '.success' > /dev/null
+          sub=$(curl -fsS "${auth[@]}" "$api/workers/subdomain" | jq -r '.result.subdomain')
+          url="https://$SCRIPT.$sub.workers.dev"
+          sleep 5
+          curl -fsS "$url/sante" | jq -e '.ok' > /dev/null && echo "Worker en ligne."
+          echo "::notice::Formulaire de contact en ligne : $url/contact (à reporter dans la variable du dépôt CONTACT_ENDPOINT)."
