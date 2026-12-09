@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseXML, XMLError, at, txt } from '../lib/xml.mjs';
-import { parseOwnershipXML, extractOwnershipXML, rawXmlURL, insiderRows, rankInsiders, TRANSACTION_CODES } from '../lib/form4.mjs';
+import { parseOwnershipXML, extractOwnershipXML, rawXmlURL, insiderRows, rankInsiders, TRANSACTION_CODES, normalizeInsiderRow } from '../lib/form4.mjs';
 import { parseFormIndex, dailyIndexURL, submissionURL, previousBusinessDays } from '../lib/edgar-index.mjs';
 import { currentFeedURL, parseCurrentFeed } from '../lib/edgar-current.mjs';
 import { compactInsider } from '../lib/form4.mjs';
@@ -219,4 +219,26 @@ test('Form 4 réel Tesla (8 déc. 2026) : exercice puis vente, seule la vente es
   assert.equal(ranked.ventes.length, 1);
   assert.equal(ranked.ventes[0].value, 1056781.99);
   assert.deepEqual(ranked.ventes[0].owners[0].roles, ['Dirigeant : Chief Financial Officer']);
+});
+
+test('Achats automatiques (ESPP, dividendes) requalifiés ; vente pour l’impôt signalée ; note de détention ignorée', () => {
+  // Notes reprises mot pour mot de formulaires 4 réels lus le 9 déc. 2026 (TSMC 0001046179-26-000868,
+  // Cummins, Park Dental Partners) ; lignes réduites aux champs utiles.
+  const base = { source: 'sec', code: 'P', direction: 'achat', codeLabel: 'Achat sur le marché ou de gré à gré' };
+  const espp = normalizeInsiderRow({ ...base, notes: [{ id: 'F1', text: 'Common Shares purchased by the administrator of the issuer\'s Employee Stock Purchase Plan ("ESPP") on behalf of the filer pursuant to terms predetermined by the issuer.' }] });
+  assert.equal(espp.direction, 'autre');
+  assert.equal(espp.planAuto, 'espp');
+  assert.match(espp.codeLabel, /ESPP/);
+  const drip = normalizeInsiderRow({ ...base, notes: [{ id: 'F1', text: 'The reported shares were purchased automatically through the dividend reinvestment feature of the reporting person\'s brokerage account usng cash dividends paid on the issuer\'s common stock.' }] });
+  assert.equal(drip.planAuto, 'dividendes');
+  // Phrase de test (non tirée d'un document) : une note sur la détention ne requalifie pas un achat.
+  const holding = normalizeInsiderRow({ ...base, notes: [{ id: 'F2', text: 'Includes 57 shares acquired under the Employee Stock Purchase Plan on November 30, 2026.' }] });
+  assert.equal(holding.direction, 'achat');
+  assert.equal(normalizeInsiderRow({ ...holding }).direction, 'achat', 'idempotent');
+  const cover = normalizeInsiderRow({ source: 'sec', code: 'S', direction: 'vente', notes: [{ id: 'F1', text: 'Represents shares of Common Stock sold to satisfy tax withholding obligations and related fees arising from the December 4, 2026 vesting of previously granted restricted shares.' }] });
+  assert.equal(cover.direction, 'vente');
+  assert.deepEqual(cover.flags, ['vente_impot']);
+  assert.deepEqual(normalizeInsiderRow(cover).flags, ['vente_impot']);
+  const amf = normalizeInsiderRow({ source: 'amf', code: 'AMF', direction: 'achat', notes: [{ text: 'ESPP' }] });
+  assert.equal(amf.direction, 'achat', 'AMF non concernée');
 });
