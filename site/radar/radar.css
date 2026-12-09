@@ -1,24 +1,33 @@
-/* Radar Actualites.fr Intelligence : s'appuie sur les variables de /assets/site.css (papier, encre, bordeaux, canard, or). */
+/* Radar Actualités.fr : même identité que la home (vert bouteille, or, papier blanc ; Bodoni Moda et Archivo). */
+@font-face{font-family:"Bodoni Moda";src:url(../assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--night:#0A3A2A;--paper:#fff;--bg:#F1F5F2;--ink:#0F1B16;--mute:#4F5E57;--rule:#D9E2DC;--teal:#0A3A2A;--gold:#8A6914;--wine:#9B1C31;--acc:#0B7A4B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--night);text-underline-offset:3px}
+h1,h2,h3{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;color:var(--night)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
 .rd-skip{position:absolute;left:-999px;top:0;background:var(--paper);padding:8px 12px;z-index:10}
 .rd-skip:focus{left:8px}
-.rd-top{background:var(--night);color:#f3ebe0;padding:14px max(5vw,16px)}
+.rd-top{background:var(--night);color:#F4F7F5;padding:14px max(5vw,16px)}
 .rd-top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.rd-top .logo{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;color:#f3ebe0}
-.rd-top .logo span{color:#e2c27a}
+.rd-top .logo{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:24px;text-decoration:none;color:#F4F7F5}
+.rd-top .logo span{color:#D4AF37}
 .rd-top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.rd-top nav a{text-decoration:none;color:#f3ebe0;opacity:.85}
-.rd-top nav a[aria-current]{opacity:1;border-bottom:2px solid #e2c27a}
-.rd-hero{background:linear-gradient(160deg,var(--night),#2a0f1c 60%,#0b3335);color:#f3ebe0}
-.rd-hero h1{color:#f3ebe0;font-size:clamp(34px,5vw,58px);max-width:20ch}
-.rd-over{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-bottom:10px}
-.rd-hero .rd-over{color:#e2c27a}
+.rd-top nav a{text-decoration:none;color:#F4F7F5;opacity:.85}
+.rd-top nav a[aria-current]{opacity:1;border-bottom:2px solid #D4AF37}
+.rd-hero{background:var(--night);color:#F4F7F5}
+.rd-hero h1{color:#F4F7F5;font-size:clamp(34px,5vw,58px);max-width:20ch}
+.rd-over{font-size:14px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.rd-hero .rd-over{color:#D4AF37}
 .rd-lead{font-size:18px;max-width:64ch;opacity:.92;margin-top:14px}
-.rd-status{margin-top:22px;background:rgba(255,255,255,.07);border-left:4px solid #e2c27a;padding:12px 16px;border-radius:2px}
+.rd-status{margin-top:22px;background:rgba(255,255,255,.07);border-left:4px solid #D4AF37;padding:12px 16px;border-radius:2px}
 .rd-status p{margin:0 0 4px}
-.rd-status.rd-warn{border-left-color:#ff6f8e;background:rgba(255,111,142,.12)}
+.rd-status.rd-warn{border-left-color:#F08B9B;background:rgba(255,111,142,.12)}
 .rd-sources{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;padding:0;font-size:14px}
-.rd-src::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#b8a8ab;vertical-align:1px}
-.rd-src-ok::before{background:#3fbf8f}.rd-src-partiel::before{background:#e2c27a}.rd-src-erreur::before{background:#ff6f8e}
+.rd-src::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#9FB7AA;vertical-align:1px}
+.rd-src-ok::before{background:#3fbf8f}.rd-src-partiel::before{background:#D4AF37}.rd-src-erreur::before{background:#F08B9B}
 .rd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:26px}
 .rd-kpis div{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--teal);padding:14px 16px}
 .rd-kpis b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:34px;line-height:1.1}
@@ -47,7 +56,7 @@
 .rd-cov-n{font-family:"Bodoni Moda",Georgia,serif;font-size:30px;font-weight:700}
 .rd-chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:2px;background:var(--bg);border:1px solid var(--rule)}
 .rd-chip-pic{background:var(--wine);color:#fff;border-color:var(--wine)}
-.rd-chip-hausse{background:var(--gold);color:#140a10;border-color:var(--gold)}
+.rd-chip-hausse{background:var(--gold);color:#062619;border-color:var(--gold)}
 .rd-list{margin:0;padding-left:18px;font-size:14.5px}
 .rd-list li{margin-bottom:6px;line-height:1.4}
 .rd-list time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
