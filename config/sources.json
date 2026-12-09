@@ -43,6 +43,16 @@
       "cost": "0 €"
     },
     {
+      "id": "house",
+      "name": "Clerk of the House, rapports de transactions périodiques (STOCK Act)",
+      "status": "active",
+      "use": "Opérations sur titres déclarées par les membres de la Chambre des représentants des États-Unis, leur conjoint et leurs enfants à charge : titre, nature, date, fourchette de montant, date de dépôt. Index annuel https://disclosures-clerk.house.gov/public_disc/financial-pdfs/<année>FD.zip, puis un PDF par rapport.",
+      "license": "Documents publics. Usage limité par la loi (5 U.S.C. § 13107(c)) : interdit à des fins commerciales autres que la diffusion d'information au grand public par les médias, pour établir une solvabilité ou pour solliciter des fonds. Données réservées à la partie gratuite et éditoriale, jamais dans une offre payante ni un flux vendu.",
+      "termsUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "limits": "Index relu toutes les 6 heures ; rapports des 60 derniers jours, 25 au plus par passage (CONGRES_MAX_DOCS), une requête par seconde ; désactivable (CONGRES=0). Rapports déposés sur papier (images) signalés, jamais transcrits. Sénat non couvert : son site impose l'acceptation préalable de conditions d'utilisation.",
+      "cost": "0 €"
+    },
+    {
       "id": "gleif",
       "name": "GLEIF, API LEI",
       "status": "active",

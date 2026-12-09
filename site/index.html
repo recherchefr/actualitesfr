@@ -139,6 +139,13 @@ ol.rank .meta a{color:var(--gris)}
 .groupes li{margin:4px 0}
 /* sections */
 section{padding:48px 0}
+ol.rank.fourchette .amt{font-size:17px;white-space:nowrap}
+ol.rank li>span:first-child b{margin-right:6px}
+.bandeau-chiffres{display:grid;gap:6px 32px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);padding:12px 0;margin:22px 0 0;font-size:15px}
+.bandeau-chiffres p{margin:0}
+.bandeau-chiffres b{font:600 20px/1 var(--didone);color:var(--or-f);font-variant-numeric:lining-nums}
+.suite{margin:18px 0 6px;font-weight:600}
+@media (min-width:860px){.bandeau-chiffres{grid-template-columns:auto minmax(0,1fr)}}
 .sec-h{border-top:1px solid var(--or-f);padding-top:14px;margin-bottom:22px;max-width:780px}
 .sec-h h2{font:600 32px/1.1 var(--didone);margin:0 0 6px;color:var(--vert);letter-spacing:-.01em}
 .sec-h p{margin:0}
@@ -173,8 +180,21 @@ section{padding:48px 0}
 .form input{flex:1 1 220px;font:16px var(--texte);padding:12px 13px;border:1px solid #AFC0B6;border-radius:3px}
 .form button{font:600 16px var(--texte);padding:12px 18px;border:0;border-radius:3px;background:var(--vert);color:#fff;cursor:pointer}
 .form button:hover{background:var(--vert-c)}
-footer{background:var(--vert-f);color:#9FB7AA;padding:28px 0;font-size:14px}
-footer strong{color:#fff}
+.pied{background:var(--vert-f);color:#9FB7AA;font-size:14px}
+.pied .wrap{padding-top:34px;padding-bottom:28px}
+.pied-grille{display:grid;gap:26px 32px;grid-template-columns:minmax(0,1fr)}
+.pied .logo{font:700 25px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.pied .logo span{color:var(--or)}
+.pied-marque p{margin:12px 0 0;max-width:360px;line-height:1.5}
+.pied a{color:#E4ECE7;text-decoration:none}
+.pied a:hover{color:var(--or);text-decoration:underline}
+.pied h2{font:600 17px/1.2 var(--didone);color:var(--or);margin:2px 0 10px;letter-spacing:0}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{margin:0 0 7px}
+.pied-bas{border-top:1px solid rgba(212,175,55,.35);margin-top:28px;padding-top:16px;font-size:12.5px;line-height:1.55}
+.pied-bas p{margin:0 0 6px;max-width:920px}
+@media (min-width:640px){.pied-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.pied-grille{grid-template-columns:1.5fr 1fr 1fr 1fr}}
 @media (min-width:760px){
   .wrap{padding:0 32px}
   nav{flex:0 1 auto;margin-left:auto}
@@ -206,9 +226,10 @@ footer strong{color:#fff}
     <nav aria-label="Rubriques">
       <a href="#wallstreet">Wall Street</a>
       <a href="#paris">Paris</a>
+      <a href="#elus">Élus américains</a>
+      <a href="#milliardaires">Milliardaires</a>
       <a href="#scan">Scan en direct</a>
       <a href="lettre/">Lettre du matin</a>
-      <a href="societes/">Sociétés</a>
       <a href="#offre">Offre pro</a>
     </nav>
   </div>
@@ -353,6 +374,54 @@ footer strong{color:#fff}
   </div>
 </section>
 
+<section id="elus">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Élus américains : ce qu’ils achètent, ce qu’ils vendent</h2>
+      <p class="muted" id="el-src">Rapports déposés par les membres de la Chambre des représentants (STOCK Act), montants par fourchette légale. Exemples lus le 9 déc. 2026 ; les derniers rapports s’affichent au chargement.</p>
+    </div>
+    <div class="two">
+      <div><h3>Achats</h3><ol class="rank fourchette" id="el-achats">
+        <li><span><b>NVDA</b> NVIDIA Corporation</span><span class="amt">1 001 à 15 000 $</span><span class="meta">Maria Elvira Salazar (Floride), opération du 30 nov., déclarée le 8 déc.</span></li>
+        <li><span><b>META</b> Meta Platforms</span><span class="amt">1 001 à 15 000 $</span><span class="meta">Maria Elvira Salazar (Floride), opération du 30 nov., déclarée le 8 déc.</span></li>
+        <li><span><b>Bons du Trésor</b> échéance 25 février 2027</span><span class="amt">250 001 à 500 000 $</span><span class="meta">Steve Cohen (Tennessee), opération du 25 nov., déclarée le 8 déc.</span></li>
+      </ol></div>
+      <div><h3>Ventes</h3><ol class="rank fourchette" id="el-ventes">
+        <li><span><b>CVX</b> Chevron</span><span class="amt">15 001 à 50 000 $</span><span class="meta">Carol Devine Miller (Virginie-Occidentale), par le conjoint, opération du 2 nov., déclarée le 7 déc.</span></li>
+        <li><span><b>TBLA</b> Taboola.com</span><span class="amt">1 001 à 15 000 $</span><span class="meta">Daniel Goldman (New York), opération du 16 nov., déclarée le 7 déc.</span></li>
+      </ol></div>
+    </div>
+    <div class="bandeau-chiffres" id="el-chiffres">
+      <p><b id="el-n">555</b> opérations lues sur 90 jours, dont <b id="el-tard">5</b> rapports déposés plus de 45 jours après l’opération.</p>
+      <p id="el-titres"><span class="muted">Les plus échangés :</span> NVDA (3 élus acheteurs, 6 vendeurs), MSFT (4 et 4), PG (3 et 4)</p>
+    </div>
+    <p class="suite"><a href="elus/">Toutes les opérations des élus, rapport par rapport</a></p>
+    <p class="small muted">Information du public uniquement : la loi américaine (5 U.S.C. § 13107(c)) interdit l’usage commercial de ces rapports. Aucune étiquette partisane.</p>
+  </div>
+</section>
+
+<section id="milliardaires" class="pale">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Milliardaires : ce qu’ils déclarent</h2>
+      <p class="muted" id="mi-src">Ventes, achats et donations déclarés par les 200 premières fortunes du classement Forbes, et ce que vendent les dirigeants de leurs groupes. Uniquement des documents officiels.</p>
+    </div>
+    <div class="two">
+      <div><h3>Leurs dernières déclarations</h3><ol class="rank" id="mi-decl">
+        <li><span><b>Sergey Brin</b> n° 3 Forbes</span><span class="amt">116 440 titres</span><span class="meta">Donation d’actions Alphabet, opération du 30 nov., déposée le 2 déc.</span></li>
+        <li><span><b>Stephen Schwarzman</b> n° 52 Forbes</span><span class="amt">843,5 M$</span><span class="meta">Fonds Blackstone (déclaration conjointe, détention indirecte) : vente d’actions Medline, 23 nov.</span></li>
+        <li><span><b>Warren Buffett</b> n° 9 Forbes</span><span class="amt">9 225 000 titres</span><span class="meta">Conversion d’actions Berkshire Hathaway, 16 nov.</span></li>
+      </ol></div>
+      <div><h3>Leurs groupes : cessions des dirigeants sur 90 jours</h3><ol class="rank" id="mi-groupes">
+        <li><span><b>NVIDIA</b></span><span class="amt">319,1 M$</span><span class="meta">4 cessions déclarées, aucun achat</span></li>
+        <li><span><b>Dell Technologies</b></span><span class="amt">146,6 M$</span><span class="meta">12 cessions déclarées, aucun achat</span></li>
+        <li><span><b>Walmart</b></span><span class="amt">33,3 M$</span><span class="meta">10 cessions déclarées, aucun achat</span></li>
+      </ol></div>
+    </div>
+    <p class="suite"><a href="milliardaires/">Les 200 fortunes, leurs groupes et leurs déclarations</a></p>
+  </div>
+</section>
+
 <section id="preuve">
   <div class="wrap">
     <div class="sec-h">
@@ -398,7 +467,7 @@ footer strong{color:#fff}
       <div><b>Plusieurs ordres, une opération</b><span class="muted">Les ventes d’un même dépôt sont regroupées : total, prix moyen pondéré, prix extrêmes.</span></div>
       <div><b>Sur le marché ou non</b><span class="muted">Lieu de la transaction déclaré : marché réglementé, hors plateforme, fonds d’actionnariat salarié.</span></div>
     </div>
-    <p class="small muted" style="margin:22px 0 0">Sources : déclarations des dirigeants publiées par l’AMF (France) et la FSMA (Belgique), dépôts SEC EDGAR (États-Unis). Chaque signal renvoie au document officiel. Erreur ou correction : nous l’indiquons publiquement. Exemples vérifiés sur les déclarations officielles le 9 décembre 2026.</p>
+    <p class="small muted" style="margin:22px 0 0">Sources : déclarations des dirigeants publiées par l’AMF (France), dépôts SEC EDGAR (États-Unis), rapports des élus de la Chambre des représentants des États-Unis. Chaque signal renvoie au document officiel. Erreur ou correction : nous l’indiquons publiquement (<a href="corrections/">corrections</a>, <a href="methode/">méthode</a>). Exemples vérifiés sur les déclarations officielles le 9 décembre 2026.</p>
   </div>
 </section>
 
@@ -413,7 +482,7 @@ footer strong{color:#fff}
         <h3>Lecteur</h3>
         <p class="price">Gratuit</p>
         <ul>
-          <li>La lettre du matin : France, Belgique, États-Unis</li>
+          <li>La lettre du matin : Wall Street et Paris</li>
           <li>Pages société et dirigeant</li>
           <li>30 jours d’historique</li>
         </ul>
