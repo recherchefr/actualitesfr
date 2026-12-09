@@ -49,7 +49,17 @@
       "use": "Opérations sur titres déclarées par les membres de la Chambre des représentants des États-Unis, leur conjoint et leurs enfants à charge : titre, nature, date, fourchette de montant, date de dépôt. Index annuel https://disclosures-clerk.house.gov/public_disc/financial-pdfs/<année>FD.zip, puis un PDF par rapport.",
       "license": "Documents publics. Usage limité par la loi (5 U.S.C. § 13107(c)) : interdit à des fins commerciales autres que la diffusion d'information au grand public par les médias, pour établir une solvabilité ou pour solliciter des fonds. Données réservées à la partie gratuite et éditoriale, jamais dans une offre payante ni un flux vendu.",
       "termsUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
-      "limits": "Index relu toutes les 6 heures ; rapports des 60 derniers jours, 25 au plus par passage (CONGRES_MAX_DOCS), une requête par seconde ; désactivable (CONGRES=0). Rapports déposés sur papier (images) signalés, jamais transcrits. Sénat non couvert : son site impose l'acceptation préalable de conditions d'utilisation.",
+      "limits": "Index relu toutes les 6 heures ; rapports des 60 derniers jours, 25 au plus par passage (CONGRES_MAX_DOCS), une requête par seconde ; désactivable (CONGRES=0). Rapports déposés sur papier (images) signalés, jamais transcrits.",
+      "cost": "0 €"
+    },
+    {
+      "id": "senate",
+      "name": "Secrétariat du Sénat, site eFD : rapports de transactions périodiques (STOCK Act)",
+      "status": "active",
+      "use": "Opérations sur titres déclarées par les sénateurs américains, leur conjoint et leurs enfants à charge : titre, nature, date, fourchette de montant, date de réception. Liste https://efdsearch.senate.gov/search/report/data/ (rapports de type 11), puis une page HTML par rapport électronique.",
+      "license": "Documents publics. Accès après acceptation des conditions d'utilisation du site (prohibitions on obtaining and use of financial disclosure reports), acceptées au nom du projet par son porteur le 9 décembre 2026. Usage limité par la loi (5 U.S.C. § 13107(c)) : interdit à des fins commerciales autres que la diffusion d'information au grand public par les médias, pour établir une solvabilité ou pour solliciter des fonds. Données réservées à la partie gratuite et éditoriale.",
+      "termsUrl": "https://efdsearch.senate.gov/search/home/",
+      "limits": "Session ouverte à chaque passage (accord, puis recherche) ; rapports reçus depuis 60 jours, 20 au plus par passage (SENAT_MAX_DOCS), une requête toutes les 1,5 seconde ; désactivable (SENAT=0). Rapports papier signalés, jamais transcrits. L'État du sénateur n'est pas donné par la liste.",
       "cost": "0 €"
     },
     {

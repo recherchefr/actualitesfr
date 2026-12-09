@@ -320,7 +320,7 @@ function drawElus(e) {
       ? `${x.ticker} (${x.acheteurs} élu${x.acheteurs > 1 ? 's' : ''} acheteur${x.acheteurs > 1 ? 's' : ''}, ${x.vendeurs} vendeur${x.vendeurs > 1 ? 's' : ''})`
       : `${x.ticker} (${x.acheteurs} et ${x.vendeurs})`).join(', ')));
   }
-  if ($('el-src') && e.generatedAt) $('el-src').textContent = `Rapports déposés par les membres de la Chambre des représentants (STOCK Act), montants par fourchette légale, ${e.jours} derniers jours. Mis à jour le ${jour(Date.parse(e.generatedAt))} à ${heure(Date.parse(e.generatedAt))}.`;
+  if ($('el-src') && e.generatedAt) $('el-src').textContent = `Rapports déposés par les membres de la Chambre des représentants et du Sénat (STOCK Act), montants par fourchette légale, ${e.jours} derniers jours. Mis à jour le ${jour(Date.parse(e.generatedAt))} à ${heure(Date.parse(e.generatedAt))}.`;
 }
 function drawMilliardaires(m) {
   if (!m || !Array.isArray(m.declarations)) return;
