@@ -38,14 +38,16 @@ restent sur l'ancien site (dépôt verityWt/actualites-milliards) et ne sont pas
 
 ```
 lib/            moteur : net (client HTTP borné, liste blanche), parse (GDELT, SEC, GLEIF), xml, form4, edgar-index,
-                identity, signals, store, render (aussi utilisé par le navigateur), x, pipeline
+                identity, signals, store, render (aussi utilisé par le navigateur), x, pipeline,
+                amf et pdf (déclarations AMF), edgar-current (flux SEC), pages (pages statiques et lettre du matin)
 collect.mjs     collecte : node collect.mjs --state <dossier>
 core.mjs        compatibilité avec l'API du premier jet
 config/         portfolio.json (22 sociétés suivies), sources.json (sources et conditions)
 data/           forbes2026-top200.psv (classement Forbes 2026 repris des fiches)
 fixtures/sec/   documents EDGAR réels pour les tests (provenance et SHA-256 dans le README)
 test/           tests node:test
-site/           home (index.html) et Radar (radar/) ; scripts/build.mjs construit dist/
+site/           home (index.html), Radar (radar/), styles des pages générées (assets/) ; scripts/build.mjs construit
+                dist/ (avec --data <copie de la branche donnees> : pages sociétés, dirigeants, lettre et archive)
 docs/           positionnement, pivot, branche de données, archives
 .github/workflows/  ci (tests), collect (horaire, branche donnees), pages (prévisualisation)
 ```
