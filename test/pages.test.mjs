@@ -96,7 +96,7 @@ test('Lettre du matin arrêtée à 6 h (Paris) sur déclarations AMF réelles, j
   assert.match(files['lettre/index.html'], /Lettre du 10 déc\. 2026/);
   assert.match(files['lettre/2026-12-10/lettre.md'], /\*\*L'AIR LIQUIDE\*\* · 13\s861\s445\s€/);
   const all = Object.values(files).join('\n');
-  assert.ok(!all.includes('—'), 'tiret cadratin interdit');
+  assert.ok(!all.includes('\u2014'), 'tiret cadratin interdit');
   assert.ok(!all.includes('<script>alert'), 'échappement');
   assert.ok(all.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   // Liens externes : documents officiels et fiches actualites.fr uniquement.
@@ -162,4 +162,29 @@ test('Proche d’un dirigeant (personne physique) : nom non repris, ni page ni l
   assert.match(page, /Personne liée à Jean DUPONT/);
   assert.ok(!Object.values(files).join('').includes('Prénomfictif'));
   assert.deepEqual(Object.keys(files).filter(f => f.startsWith('dirigeant/')), ['dirigeant/holding-dupont-sas/index.html']);
+});
+
+test('Journal d’analyse publié : verdicts lus sur les déclarations AMF réelles', { skip: noPdftotext }, async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'intel-journal-'));
+  const portfolioFile = path.join(dir, 'portfolio.json');
+  await writeFile(portfolioFile, JSON.stringify({ version: 1, companies: [] }));
+  const client = amfClient(['2026DD1165147', '2026DD1164894', '2026DD1164571', '2026DD1165220']);
+  await runCollection({ stateDir: dir, nowIso: '2026-12-09T18:00:00Z', client, portfolioFile, env: { INSIDER_MARKET: '0', LETTRE: '0' } });
+  const journal = JSON.parse(await readFile(path.join(dir, 'public/journal.json'), 'utf8'));
+  const bySoc = Object.fromEntries(journal.entrees.map(e => [e.societe, e]));
+  assert.equal(bySoc["L'AIR LIQUIDE"].type, 'vente');
+  assert.equal(bySoc["L'AIR LIQUIDE"].montant, 13861444.68);
+  assert.equal(bySoc["L'AIR LIQUIDE"].devise, 'EUR');
+  assert.equal(bySoc.WENDEL.type, 'ecarte');
+  assert.match(bySoc.WENDEL.texte, /Remise d’actions gratuites ou de performance : pas un achat/);
+  assert.equal(bySoc['ELIOR GROUP'].type, 'neutre');
+  assert.ok(bySoc['ELIOR GROUP'].alertes.some(a => /déclarée 55 jours ouvrés/.test(a)));
+  assert.equal(bySoc.NEXANS.type, 'achat');
+  assert.equal(journal.passage.nouvellesOperations > 0, true);
+  for (const e of journal.entrees) assert.match(e.url, /^https:\/\/bdif\.amf-france\.org\//);
+  // Deuxième passage sans nouveauté : rien n'est ajouté ni dupliqué.
+  await runCollection({ stateDir: dir, nowIso: '2026-12-09T19:00:00Z', client, portfolioFile, env: { INSIDER_MARKET: '0', LETTRE: '0' } });
+  const again = JSON.parse(await readFile(path.join(dir, 'public/journal.json'), 'utf8'));
+  assert.equal(again.entrees.length, journal.entrees.length);
+  assert.equal(again.passage.nouvellesOperations, 0);
 });

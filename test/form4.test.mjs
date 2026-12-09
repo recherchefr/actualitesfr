@@ -242,3 +242,20 @@ test('Achats automatiques (ESPP, dividendes) requalifiés ; vente pour l’impô
   const amf = normalizeInsiderRow({ source: 'amf', code: 'AMF', direction: 'achat', notes: [{ text: 'ESPP' }] });
   assert.equal(amf.direction, 'achat', 'AMF non concernée');
 });
+
+test('Journal d’analyse : achat ESPP requalifié et ventes regroupées (lignes SEC)', async () => {
+  const { journalEntries } = await import('../lib/journal.mjs');
+  // Ligne réduite d'un formulaire 4 réel (TSMC, note F1 du 9 déc. 2026) ; Nvidia : fixture réelle de ce dépôt.
+  const espp = normalizeInsiderRow({ id: 'x', source: 'sec', accession: '0001046179-26-000868', form: '4', code: 'P', direction: 'achat', codeLabel: 'Achat', shares: 10, price: 1, value: 10,
+    issuer: { name: 'TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD' }, owners: [{ name: 'Wei Che-Chia', roles: ['Dirigeant'] }],
+    notes: [{ id: 'F1', text: 'Common Shares purchased by the administrator of the issuer\'s Employee Stock Purchase Plan ("ESPP") on behalf of the filer pursuant to terms predetermined by the issuer.' }] });
+  const [e] = journalEntries([espp], { at: '2026-12-09T19:27:00Z' });
+  assert.equal(e.type, 'ecarte');
+  assert.match(e.texte, /ESPP.*écarté des achats/);
+  const doc = parseOwnershipXML(fixture('form4-nvidia-2026-11-19.xml'));
+  const rows = insiderRows(doc, { accession: '0001045810-26-000150', url: 'https://www.sec.gov/Archives/edgar/data/1045810/x.xml', filingDate: '2026-11-19', scope: 'portefeuille' });
+  const [n] = journalEntries(rows, { at: '2026-12-09T19:27:00Z' });
+  assert.equal(n.type, 'vente');
+  assert.match(n.texte, /Cession, \d+ ordres regroupés/);
+  assert.equal(n.devise, 'USD');
+});

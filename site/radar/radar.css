@@ -1,4 +1,4 @@
-/* Radar Actualités.fr : même identité que la home (vert bouteille, or, papier blanc ; Bodoni Moda et Archivo). */
+/* Radar Actualites.fr : même identité que la home (vert bouteille, or, papier blanc ; Bodoni Moda et Archivo). */
 @font-face{font-family:"Bodoni Moda";src:url(../assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Archivo;src:url(../assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--night:#0A3A2A;--paper:#fff;--bg:#F1F5F2;--ink:#0F1B16;--mute:#4F5E57;--rule:#D9E2DC;--teal:#0A3A2A;--gold:#8A6914;--wine:#9B1C31;--acc:#0B7A4B}
