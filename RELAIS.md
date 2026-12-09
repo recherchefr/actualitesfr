@@ -11,7 +11,7 @@ Journal (entrée la plus récente en premier).
 | Tests | `npm test` : 46 réussis, 0 échec (9 déc., environnement Claude et GitHub Actions). |
 | Collecte | Workflow `collect.yml` horaire vers la branche `donnees`. Première exécution réelle : à constater après la poussée initiale. |
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
-| AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. : 40 déclarations lues, 0 erreur. Depuis GitHub Actions : à constater (blocage possible des IP non françaises signalé par un tiers). |
+| AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
 | Site | Home v2 corrigée : exemples vérifiés sur les PDF AMF et XML SEC ; Wendel n'est plus présenté comme un achat (remise d'actions de performance). Prévisualisation GitHub Pages : activation demandée au porteur du projet (Settings > Pages > GitHub Actions), mon accès ne le permet pas. |
 | X | Désactivé (pas de compte développeur ni de budget). |
 | Coûts | 0 € constaté. |
@@ -28,9 +28,8 @@ Journal (entrée la plus récente en premier).
 
 ## Priorités
 
-1. Constater la collecte AMF depuis GitHub Actions (statut `amf` de `status.json`) ; si les IP non françaises sont bloquées, décider d'un autre point de collecte.
-2. GDELT renvoie 429 depuis GitHub Actions : espacer ou réduire les requêtes.
-3. Pages société et dirigeant statiques ; lettre du matin (gabarit et archive web).
+1. GDELT renvoie 429 depuis GitHub Actions : espacer ou réduire les requêtes.
+2. Pages société et dirigeant statiques ; lettre du matin (gabarit et archive web).
 4. Schedule 13D et 13G, formulaire 144.
 5. FSMA (Belgique).
 6. 13F trimestriel ; élus américains (section gratuite).
@@ -51,6 +50,13 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 18:05 UTC, Claude (Opus 5.5) : constat de la collecte avec AMF
+- Commits : PR #2 `0360623` fusionnée après CI verte (46 tests, 0 échec, conversion PDF testée sur le runner).
+- Collecte réelle : GitHub Actions, 17:55 UTC : SEC 71 appels OK, 0 erreur ; AMF 61 appels OK, 0 erreur ; GDELT 429 ; 94 transactions ajoutées. `dirigeants.json` publié : États-Unis 20 achats et 20 ventes classés ; France 60 déclarations lues, 18 cessions, 19 achats ou souscriptions, 7 remises d'actions de performance, 6 déclarations tardives.
+- Déploiement constaté : home de démonstration mise à jour sur l'artefact privé ; GitHub Pages toujours à activer.
+- Coûts et quotas : aucun.
+- Prochaine priorité : pages société et dirigeant, lettre du matin.
 
 ### 2026-12-09 19:30 UTC, Claude (Opus 5.5) : validation réelle, flux SEC, lecteur AMF, home corrigée
 - Commits : PR #1 `3ef699b` (Form 4 au fil de l'eau, index absent non bloquant, ordres regroupés) ; PR #2 (lecteur AMF, section France, home corrigée).
