@@ -41,6 +41,7 @@ test('Pages institutionnelles : sept pages, éditeur, hébergeurs, limites d’u
   assert.deepEqual(Object.keys(pages).sort(), ['a-propos', 'cgu', 'confidentialite', 'corrections', 'mentions-legales', 'methode', 'sources'].map(p => p + '/index.html').sort());
   const ml = pages['mentions-legales/index.html'];
   assert.match(ml, /2025-001763387/);
+  assert.match(ml, /Pierre Thoney, en qualité de représentant légal/);
   assert.match(ml, /GitHub, Inc\./);
   assert.match(ml, /Cloudflare, Inc\., 101 Townsend Street/);
   assert.match(pages['cgu/index.html'], /13107\(c\)/);
