@@ -9,99 +9,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actualités.fr · Qui achète, qui vend</title>
 <meta name="description" content="Chaque matin, les cessions, achats et intentions de vente déclarés par les dirigeants en France, en Belgique et aux États-Unis, avec le contexte qui les rend importants.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Page d'accueil d'Actualités.fr, média qui lit chaque matin les cessions, achats et intentions de vente déclarés par les dirigeants en France et aux États-Unis. On y voit les plus grosses opérations du jour, des exemples de lecture prudente des déclarations, les repères calculés et l'offre pro. Bandeaux vert profond et or, chiffres en Didone, tableaux sur fond blanc, dans l'esprit d'une banque privée.">
 <style>
+/* VOICE travail : banque privée, chiffres qui comptent
+   IDEA le relevé d'un banquier privé : vert profond, or, papier blanc, montants gravés
+   PICTURE le panneau « Ce matin » : les montants du jour en grand, comme sur un relevé
+   COLOUR vert bouteille #0A3A2A dominant, or #D4AF37 (sur vert) et #8A6914 (sur blanc), bordeaux vente, émeraude achat
+   TYPE Bodoni Moda (titres et montants) + Archivo (texte et tableaux), polices hébergées sur le site
+   LAYOUT bureau : titre et appel à gauche, panneau du jour à droite ; téléphone : titre, panneau, sections empilées */
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--vert:#0A3A2A;--vert-f:#062619;--vert-c:#114B37;--or:#D4AF37;--or-f:#8A6914;--encre:#0F1B16;--gris:#4F5E57;--filet:#D9E2DC;--pale:#F1F5F2;--sur-vert:#C7D6CD;--vente:#9B1C31;--vente-f:#FBEAED;--achat:#0B7A4B;--achat-f:#E3F3EA;--didone:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--texte:Archivo,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:#0B1220;font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:#0B1F3A}a:hover{color:#1D4ED8}
-.serif{font-family:Newsreader,Georgia,serif}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.55 var(--texte);overflow-x:clip}
+a{color:var(--vert);text-underline-offset:3px}
+a:hover{color:var(--achat)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.muted{color:#4B5563}
+.muted{color:var(--gris)}
 .small{font-size:13px}
-.navy{background:#0B1F3A;color:#E8ECF4}
-.navy a{color:#fff}
+.vert{background:var(--vert);color:var(--sur-vert)}
+.vert a{color:#fff}
 /* en-tête */
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-top:14px;padding-bottom:14px}
-.logo{font:700 24px/1 Newsreader,Georgia,serif;color:#0B1F3A;text-decoration:none;letter-spacing:-.3px}
-.logo span{color:#8A5A00}
-.tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#4B5563}
-nav{display:flex;gap:18px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px}
-nav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:#0B1F3A}
-/* bandeau défilant */
-.tk{border-top:1px solid #1E3354;font-size:13px}
-.tk .wrap{display:flex;gap:28px;overflow-x:auto;padding-top:9px;padding-bottom:9px}
+header{background:var(--vert);border-bottom:1px solid rgba(212,175,55,.45)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;padding-top:16px;padding-bottom:14px}
+.logo{font:700 27px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--or)}
+.tag{font-size:14px;color:var(--sur-vert)}
+nav{display:flex;gap:20px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:#fff}
+nav a:hover{color:var(--or)}
+/* bandeau des derniers dépôts */
+.tk{background:var(--vert-f);color:#E4ECE7;font-size:14px;font-variant-numeric:tabular-nums}
+.tk .wrap{display:flex;gap:32px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
 .tk span{flex:none}
-.tk b{color:#E2B04A;font-weight:600}
+.tk b{color:var(--or);font-weight:600;margin-right:8px}
+.tk i{font-style:normal;font-size:12px;font-weight:600;color:var(--or);border:1px solid rgba(212,175,55,.6);border-radius:2px;padding:1px 5px;margin-right:8px}
 /* une */
-.hero{padding:34px 0 30px}
-.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E2B04A;margin-bottom:12px}
-h1{font:700 34px/1.12 Newsreader,Georgia,serif;margin:0 0 14px;letter-spacing:-.4px;color:#fff}
-.lead{font-size:17px;color:#C9D3E3;margin:0 0 20px;max-width:640px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
-.btn{display:inline-block;padding:12px 18px;border-radius:7px;font-weight:600;text-decoration:none;font-size:15px}
-.btn-or{background:#E2B04A;color:#0B1F3A!important}
-.btn-line{border:1px solid #6B7F9E;color:#fff!important}
-.today{background:#fff;color:#0B1220;border-radius:12px;padding:18px;margin-top:26px}
-.today h2{font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4B5563;margin:0 0 4px}
-.today .src{margin:0 0 12px}
-.sig{border-top:1px solid #E3E6EB;padding:12px 0}
+.hero{padding:36px 0 40px}
+h1{font:600 38px/1.06 var(--didone);margin:0 0 18px;letter-spacing:-.015em;color:#fff}
+.lead{font-size:17px;color:var(--sur-vert);margin:0 0 24px;max-width:600px}
+.lead strong{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.btn{display:inline-block;padding:13px 20px;border-radius:3px;font-weight:600;text-decoration:none;font-size:15px}
+.btn-or{background:var(--or);color:var(--vert-f)!important}
+.btn-or:hover{background:#E2C25A}
+.btn-line{border:1px solid var(--or);color:#fff!important}
+.btn-line:hover{background:rgba(212,175,55,.12)}
+.note{color:#9FB7AA;margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:32px}
+.stats div{border-top:1px solid rgba(212,175,55,.55);padding-top:10px}
+.stats b{display:block;font:600 40px/1 var(--didone);color:var(--or);font-variant-numeric:lining-nums tabular-nums}
+.stats span{display:block;font-size:14px;color:var(--sur-vert);margin-top:6px}
+.stats .note{grid-column:1/-1;margin:0}
+.today{background:#fff;color:var(--encre);border-top:3px solid var(--or);border-radius:2px;padding:20px 22px 14px;margin-top:30px;box-shadow:0 18px 40px rgba(2,20,13,.35)}
+.today a{color:var(--vert);font-weight:600}
+.today h2{font:600 26px/1.1 var(--didone);margin:0 0 4px;color:var(--vert)}
+.today .src{margin:0 0 6px}
+.sig{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;border-top:1px solid var(--filet);padding:12px 0}
 .sig:first-of-type{border-top:0}
-.sig p{margin:4px 0 0}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:1px}
-.p-vente{background:#FDEADB;color:#9A3412}
-.p-achat{background:#E0E9FF;color:#1E3A8A}
-.p-intention{border:1px solid #9A3412;color:#9A3412}
-.flag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#F1F3F6;color:#0B1F3A;margin:6px 6px 0 0}
-.amt{font-weight:700;white-space:nowrap}
+.sig p{flex:1 1 100%;margin:4px 0 0;font-size:15px}
+.sig .amt{margin-left:auto;font:600 27px/1.1 var(--didone);color:var(--or-f);font-variant-numeric:lining-nums tabular-nums}
+.sig .flag{margin-top:6px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:2px;margin-right:6px;vertical-align:2px}
+.p-vente{background:var(--vente-f);color:var(--vente)}
+.p-achat{background:var(--achat-f);color:var(--achat)}
+.p-intention{border:1px solid var(--vente);color:var(--vente)}
+.flag{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 8px;border:1px solid var(--filet);border-radius:2px;color:var(--gris);margin:8px 6px 0 0}
+.amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* sections */
-section{padding:38px 0}
-.sec-h{border-top:2px solid #0B1F3A;padding-top:12px;margin-bottom:18px}
-.sec-h h2{font:700 27px/1.15 Newsreader,Georgia,serif;margin:0 0 4px;color:#0B1F3A}
+section{padding:48px 0}
+.sec-h{border-top:1px solid var(--or-f);padding-top:14px;margin-bottom:22px;max-width:780px}
+.sec-h h2{font:600 32px/1.1 var(--didone);margin:0 0 6px;color:var(--vert);letter-spacing:-.01em}
 .sec-h p{margin:0}
-.grid{display:grid;gap:16px;grid-template-columns:1fr}
-.card{border:1px solid #E3E6EB;border-radius:12px;padding:18px;background:#fff}
-.card h3{font-size:16px;margin:0 0 2px;color:#0B1F3A}
+.pale{background:var(--pale)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{border:1px solid var(--filet);border-top:3px solid var(--vert);border-radius:2px;padding:18px;background:#fff}
+.card h3{font:600 21px/1.2 var(--didone);margin:0 0 2px;color:var(--vert)}
+.card .amt{color:var(--or-f)}
 /* comparaison */
-.vs{display:grid;gap:14px;grid-template-columns:1fr}
-.raw{background:#F7F8FA;border:1px dashed #C9CED6;border-radius:12px;padding:16px;font-size:13px;overflow-x:auto}
+.vs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.raw{background:var(--pale);border:1px dashed #B9C6BE;border-radius:2px;padding:16px;font-size:14px;overflow-x:auto;font-variant-numeric:tabular-nums}
 .raw table{width:100%;border-collapse:collapse}
-.raw td{padding:6px 4px;border-top:1px solid #E3E6EB;white-space:nowrap}
+.raw td{padding:7px 6px;border-top:1px solid var(--filet);white-space:nowrap;color:var(--gris)}
 .raw tr:first-child td{border-top:0}
-.ours{border:2px solid #0B1F3A;border-radius:12px;padding:18px}
-.ours h3{font:700 21px/1.2 Newsreader,Georgia,serif;margin:6px 0 8px;color:#0B1F3A}
-.label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-/* drapeaux */
-.flags{display:grid;gap:12px;grid-template-columns:1fr}
-.flags div{border-left:3px solid #E2B04A;padding:2px 0 2px 12px}
-.flags b{display:block;color:#0B1F3A}
+.ours{border:1px solid var(--vert);border-left:4px solid var(--or);border-radius:2px;padding:20px 22px}
+.ours h3{font:600 24px/1.18 var(--didone);margin:6px 0 8px;color:var(--vert)}
+.label{font-size:14px;font-weight:600}
+/* repères */
+.flags{display:grid;gap:18px 28px;grid-template-columns:minmax(0,1fr)}
+.flags div{border-top:1px solid var(--filet);padding-top:10px}
+.flags b{display:block;font:600 19px/1.25 var(--didone);color:var(--vert);margin-bottom:2px}
 /* offres */
-.offer{display:grid;gap:16px;grid-template-columns:1fr}
-.plan{border:1px solid #2A3F61;border-radius:12px;padding:20px;background:#11284A}
-.plan.main{border:2px solid #E2B04A}
-.plan h3{margin:0;font-size:18px;color:#fff}
-.price{font:700 30px/1.1 Newsreader,Georgia,serif;color:#fff;margin:8px 0 2px}
-.plan ul{padding-left:18px;margin:12px 0 16px;color:#C9D3E3}
-.plan li{margin:4px 0}
+.offer{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.plan{border:1px solid rgba(212,175,55,.3);border-radius:2px;padding:22px;background:var(--vert-c)}
+.plan.main{border:1px solid var(--or);box-shadow:inset 0 3px 0 var(--or)}
+.plan h3{margin:0;font-size:17px;font-weight:600;color:var(--or)}
+.price{font:600 36px/1.1 var(--didone);color:#fff;margin:8px 0 2px;font-variant-numeric:lining-nums}
+.price span{font:500 16px var(--texte);color:var(--sur-vert)}
+.plan ul{padding-left:18px;margin:12px 0 18px;color:var(--sur-vert)}
+.plan li{margin:5px 0}
 .form{display:flex;flex-wrap:wrap;gap:8px}
-.form input{flex:1 1 200px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid #C9CED6;border-radius:7px}
-.form button{font:600 16px Inter,sans-serif;padding:11px 16px;border:0;border-radius:7px;background:#0B1F3A;color:#fff}
-footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
+.form input{flex:1 1 220px;font:16px var(--texte);padding:12px 13px;border:1px solid #AFC0B6;border-radius:3px}
+.form button{font:600 16px var(--texte);padding:12px 18px;border:0;border-radius:3px;background:var(--vert);color:#fff;cursor:pointer}
+.form button:hover{background:var(--vert-c)}
+footer{background:var(--vert-f);color:#9FB7AA;padding:28px 0;font-size:14px}
+footer strong{color:#fff}
 @media (min-width:760px){
   .wrap{padding:0 32px}
-  nav{flex:0 1 auto}
-  h1{font-size:46px}
-  .hero{padding:48px 0 40px}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+  nav{flex:0 1 auto;margin-left:auto}
+  h1{font-size:56px}
+  .hero{padding:56px 0 60px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"intro today" "stats today";grid-template-rows:auto 1fr;column-gap:56px;align-items:start}
+  .intro{grid-area:intro}
+  .stats{grid-area:stats;align-self:end;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .today{grid-area:today}
   .today{margin-top:0}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .vs{grid-template-columns:.8fr 1.2fr;align-items:start}
-  .flags{grid-template-columns:repeat(3,1fr)}
-  .offer{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vs{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+  .flags{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .offer{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (min-width:1060px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1060px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -121,28 +151,35 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
   </div>
 </header>
 
-<div class="navy tk" aria-label="Derniers dépôts">
-  <div class="wrap mono">
-    <span><b>9 déc.</b> AMF · Air Liquide : le président du conseil cède 13,86 M€</span>
-    <span><b>9 déc.</b> SEC 4 · Tower Semiconductor : le directeur des opérations cède 4,69 M$ en 8 ordres</span>
-    <span><b>8-9 déc.</b> AMF · Dassault Systèmes : deux dirigeants cèdent 687 548 €</span>
-    <span><b>9 déc.</b> AMF · Unibail-Rodamco-Westfield : le directeur général finance cède 382 080 €</span>
-    <span><b>1er déc.</b> SEC 144 · Brian Chesky annonce une vente de 44,2 M$ d’actions Airbnb</span>
+<div class="tk" aria-label="Derniers dépôts">
+  <div class="wrap">
+    <span><b>9 déc.</b><i>AMF</i>Air Liquide : le président du conseil cède 13,86 M€</span>
+    <span><b>9 déc.</b><i>SEC 4</i>Tower Semiconductor : le directeur des opérations cède 4,69 M$ en 8 ordres</span>
+    <span><b>8-9 déc.</b><i>AMF</i>Dassault Systèmes : deux dirigeants cèdent 687 548 €</span>
+    <span><b>9 déc.</b><i>AMF</i>Unibail-Rodamco-Westfield : le directeur général finance cède 382 080 €</span>
+    <span><b>1er déc.</b><i>SEC 144</i>Brian Chesky annonce une vente de 44,2 M$ d’actions Airbnb</span>
   </div>
 </div>
 
 <main>
-<div class="navy hero">
+<div class="vert hero">
   <div class="wrap">
-    <div>
-      <span class="kicker">Banquiers privés, CGP, family offices</span>
+    <div class="intro">
       <h1>Votre client vient de vendre ses actions. Un concurrent l’appelle peut-être déjà.</h1>
-      <p class="lead">Chaque matin, les cessions, achats et intentions de vente déclarés par les dirigeants en France, en Belgique et aux États-Unis. Pas une liste brute : le montant, la fonction, les ventes groupées, les ventes programmées et les déclarations tardives, avec le lien vers le document officiel.</p>
+      <p class="lead"><strong>Pour les banquiers privés, CGP et family offices.</strong> Chaque matin, les cessions, achats et intentions de vente déclarés par les dirigeants en France, en Belgique et aux États-Unis. Pas une liste brute : le montant, la fonction, les ventes groupées, les ventes programmées et les déclarations tardives, avec le lien vers le document officiel.</p>
       <div class="cta">
         <a class="btn btn-or" href="#lettre">Recevoir la lettre du matin</a>
         <a class="btn btn-line" href="#offre">Essai Pro 30 jours</a>
       </div>
-      <p class="small" style="color:#9FB0CC;margin:10px 0 0">Gratuit pour les lecteurs. Aucun conseil en investissement. Aucune coordonnée personnelle : uniquement les déclarations publiques et la fonction.</p>
+      <p class="small note">Gratuit pour les lecteurs. Aucun conseil en investissement. Aucune coordonnée personnelle : uniquement les déclarations publiques et la fonction.</p>
+    </div>
+
+    <div class="stats" aria-label="Ce que la collecte a lu">
+      <div><b id="st-amf">100</b><span>déclarations AMF lues</span></div>
+      <div><b id="st-sec">478</b><span>formulaires SEC lus</span></div>
+      <div><b id="st-tard">10</b><span>opérations déclarées hors délai</span></div>
+      <div><b id="st-rem">8</b><span>remises d’actions écartées des achats</span></div>
+      <p class="small note" id="st-src">Lus sur les 30 derniers jours. Relevé publié le 9 déc. 2026 à 20:27.</p>
     </div>
 
     <div class="today" id="signaux">
@@ -182,14 +219,14 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
     </div>
     <div class="vs">
       <div class="raw">
-        <p class="label muted" style="margin:0 0 8px">Ailleurs : la liste brute</p>
-        <table class="mono">
+        <p class="label muted" style="margin:0 0 8px">Ailleurs, la liste brute</p>
+        <table>
           <tr><td>Wendel</td><td>Acquisition</td><td>13 816</td><td>90,00€</td><td>1 243 440€</td></tr>
           <tr><td>Elior Group</td><td>Acquisition</td><td>500 000</td><td>1,94€</td><td>968 000€</td></tr>
         </table>
       </div>
       <div class="ours">
-        <span class="label" style="color:#8A5A00">Sur Actualités.fr</span>
+        <span class="label" style="color:var(--or-f)">Sur Actualités.fr</span>
         <h3>Wendel : le président du directoire n’a pas acheté d’actions</h3>
         <p style="margin:0 0 6px">Les 13 816 actions déclarées par Laurent Mignon sont des actions de performance attribuées en décembre 2022 et définitivement acquises le 6 décembre 2026, hors marché. Ce n’est pas son argent investi en bourse : nous ne le comptons pas comme un achat.</p>
         <span class="flag">Remise d’actions de performance</span><span class="flag">Hors marché</span><span class="flag">Pas un signal d’achat</span>
@@ -202,7 +239,7 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
   </div>
 </section>
 
-<section style="background:#F5F6F8">
+<section class="pale">
   <div class="wrap">
     <div class="sec-h">
       <h2>Les signaux de liquidité</h2>
@@ -260,11 +297,11 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
   </div>
 </section>
 
-<section id="offre" class="navy">
+<section id="offre" class="vert">
   <div class="wrap">
-    <div class="sec-h" style="border-top-color:#E2B04A">
+    <div class="sec-h" style="border-top-color:var(--or)">
       <h2 style="color:#fff">Un client qui encaisse ne vous attend pas</h2>
-      <p style="color:#C9D3E3">Les grandes plateformes de prospection patrimoniale sont en anglais et vendues sur devis. Nous couvrons les dirigeants qui comptent pour vous, en français, à prix affiché.</p>
+      <p>Les grandes plateformes de prospection patrimoniale sont en anglais et vendues sur devis. Nous couvrons les dirigeants qui comptent pour vous, en français, à prix affiché.</p>
     </div>
     <div class="offer">
       <div class="plan">
@@ -278,7 +315,7 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
       </div>
       <div class="plan main">
         <h3>Pro</h3>
-        <p class="price">149 € HT<span style="font-size:16px;font-family:Inter,sans-serif;font-weight:500"> / mois</span></p>
+        <p class="price">149 € HT<span> par mois</span></p>
         <ul>
           <li>Alertes sur vos listes : clients, prospects, indices (CAC 40, SBF 120, BEL 20, S&amp;P 500)</li>
           <li>Signaux de liquidité filtrés : cessions, intentions de vente, ventes programmées</li>
@@ -336,6 +373,14 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
   fetch(URL_DATA, ctrl ? { signal: ctrl.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     if (!data || !Array.isArray(data.ventes)) return;
     var fr = data.france || { ventes: [], achats: [] };
+    var setNum = function (id, v, capped) { var n = document.getElementById(id); if (n && typeof v === 'number') n.textContent = new Intl.NumberFormat('fr-FR').format(v) + (capped && v >= 20 ? '+' : ''); };
+    setNum('st-amf', fr.declarationsLues);
+    setNum('st-sec', data.couverture && data.couverture.documentsLus);
+    setNum('st-tard', Array.isArray(fr.tardives) ? fr.tardives.length : null, true);
+    setNum('st-rem', Array.isArray(fr.remises) ? fr.remises.length : null, true);
+    var stSrc = document.getElementById('st-src');
+    if (stSrc && data.generatedAt) stSrc.textContent = 'Lus sur les 30 derniers jours. Relevé publié le ' +
+      new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' }) + '.';
     var rows = (fr.ventes || []).slice(0, 2).concat((data.ventes || []).slice(0, 1), (fr.achats || []).slice(0, 1), (data.achats || []).slice(0, 1));
     var list = document.getElementById('today-list');
     var source = document.getElementById('today-source');
