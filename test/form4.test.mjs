@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { parseXML, XMLError, at, txt } from '../lib/xml.mjs';
 import { parseOwnershipXML, extractOwnershipXML, rawXmlURL, insiderRows, rankInsiders, TRANSACTION_CODES } from '../lib/form4.mjs';
 import { parseFormIndex, dailyIndexURL, submissionURL, previousBusinessDays } from '../lib/edgar-index.mjs';
+import { currentFeedURL, parseCurrentFeed } from '../lib/edgar-current.mjs';
+import { compactInsider } from '../lib/form4.mjs';
 import { secFilings } from '../lib/parse.mjs';
 
 const fixture = name => readFileSync(new URL('../fixtures/sec/' + name, import.meta.url), 'utf8');
@@ -112,8 +114,14 @@ test('Classement : ventes par valeur, fenêtre de dates, achats groupés par dé
   const real = parseOwnershipXML(fixture('form4-snowflake-2022-12-13.xml'));
   const rows = insiderRows(real, { accession: '0000000000-22-000001', filingDate: '2022-12-15' });
   const ranked = rankInsiders(rows, { nowMs: Date.parse('2022-12-16T00:00:00Z') });
-  assert.equal(ranked.ventes.length, 5);
-  assert.equal(ranked.ventes[0].value, 11371931.3);
+  const sells = rows.filter(r => r.direction === 'vente');
+  const total = Math.round(sells.reduce((s, r) => s + r.value, 0) * 100) / 100;
+  assert.equal(ranked.ventes.length, 1, 'cinq ordres d’un même dépôt regroupés');
+  assert.equal(ranked.ventes[0].lignes, 5);
+  assert.equal(ranked.ventes[0].value, total);
+  assert.equal(ranked.ventes[0].shares, sells.reduce((s, r) => s + r.shares, 0));
+  assert.equal(ranked.ventes[0].prixMin, Math.min(...sells.map(r => r.price)));
+  assert.equal(ranked.ventes[0].prixMax, Math.max(...sells.map(r => r.price)));
   assert.equal(ranked.achats.length, 0);
   assert.equal(rankInsiders(rows, { nowMs: Date.parse('2023-02-01T00:00:00Z') }).ventes.length, 0, 'hors fenêtre de 7 jours');
   const achat = (owner, cik, value, joint) => ({
@@ -160,4 +168,42 @@ test('SEC : documents principaux mis en forme (xslF345X06, xsl144X01) acceptés,
   assert.equal(rows[0].url, 'https://www.sec.gov/Archives/edgar/data/1/000000000126000001/xslF345X06/form4.xml');
   assert.equal(rows[0].xmlUrl, 'https://www.sec.gov/Archives/edgar/data/1/000000000126000001/form4.xml');
   assert.equal(rawXmlURL(rows[1].url), 'https://www.sec.gov/Archives/edgar/data/1/000000000126000002/primary_doc.xml');
+});
+
+test('Flux SEC réel des derniers dépôts (9 déc. 2026) : 100 entrées, 50 dépôts, Form 4 et 4/A seulement', () => {
+  const rows = parseCurrentFeed(fixture('flux-derniers-depots-20261209.xml'));
+  assert.equal(rows.length, 50);
+  assert.ok(rows.every(r => ['4', '4/A'].includes(r.form)));
+  assert.ok(rows.every(r => /^edgar\/data\/\d+\/\d{10}-\d{2}-\d{6}\.txt$/.test(r.path) && r.filed === '2026-12-09'));
+  const first = rows[0];
+  assert.deepEqual([first.accession, first.path, first.updated], ['0002047774-26-000009', 'edgar/data/2047774/0002047774-26-000009.txt', '2026-12-09T12:38:11-05:00']);
+  assert.ok(rows.filter(r => r.filers.length === 2).length >= 45, 'déclarant et société pour presque tous les dépôts');
+  assert.equal(currentFeedURL({ start: 200 }), 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&owner=only&start=200&count=100&output=atom');
+  assert.throws(() => currentFeedURL({ start: -1 }));
+  assert.throws(() => parseCurrentFeed('<autre/>'));
+});
+
+test('Form 4 réel Nvidia (19 nov. 2026) : quatre ventes regroupées en une opération, prix moyen pondéré', () => {
+  const doc = parseOwnershipXML(fixture('form4-nvidia-2026-11-19.xml'));
+  const rows = insiderRows(doc, { accession: '0001696841-26-000016', filingDate: '2026-11-21' });
+  const sells = rows.filter(r => r.direction === 'vente');
+  assert.ok(sells.length >= 4);
+  const [v] = rankInsiders(rows, { nowMs: Date.parse('2026-11-22T00:00:00Z') }).ventes;
+  assert.equal(v.owners[0].name, 'Teter Timothy S.');
+  assert.equal(v.lignes, sells.length);
+  assert.equal(v.shares, sells.reduce((s, r) => s + r.shares, 0));
+  assert.equal(v.price, Math.round((v.value / v.shares) * 10000) / 10000);
+  assert.equal(v.prixMin, 146.0298);
+  const c = compactInsider(v);
+  assert.deepEqual([c.lignes, c.dateDebut, c.prixMin], [v.lignes, '2026-11-19', 146.0298]);
+});
+
+test('Form 4 réel Tesla (8 déc. 2026) : exercice puis vente, seule la vente est classée', () => {
+  const doc = parseOwnershipXML(fixture('form4-tesla-2026-12-08.xml'));
+  const actions = doc.transactions.filter(t => t.table === 'action');
+  assert.deepEqual(actions.map(t => [t.code, t.date, t.shares]), [['M', '2026-12-05', 6538], ['S', '2026-12-07', 2897.5]]);
+  const ranked = rankInsiders(insiderRows(doc, { accession: '0001104659-26-135696', filingDate: '2026-12-08' }), { nowMs: Date.parse('2026-12-09T00:00:00Z') });
+  assert.equal(ranked.ventes.length, 1);
+  assert.equal(ranked.ventes[0].value, 1056781.99);
+  assert.deepEqual(ranked.ventes[0].owners[0].roles, ['Dirigeant : Chief Financial Officer']);
 });

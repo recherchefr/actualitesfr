@@ -20,6 +20,14 @@ const index = realHeader + '\n' +
   '4           Exemple fictif Inc                                            1           20250110    edgar/data/1/0000000001-25-000001.txt\n';
 
 const notFound = () => { throw Object.assign(new Error('HTTP 404'), { code: 'http_404' }); };
+// La SEC répond 403 (AccessDenied) pour un index pas encore publié : constaté le 9 déc. 2026.
+const forbidden = () => { throw Object.assign(new Error('HTTP 403'), { code: 'http_403' }); };
+// Flux composé pour le test, au format du flux réel (fixtures/sec/flux-derniers-depots-20261209.xml) :
+// il annonce le dépôt AAR déjà lu par le portefeuille, qui ne doit pas être relu.
+const secFeed = `<?xml version="1.0" encoding="ISO-8859-1" ?><feed xmlns="http://www.w3.org/2005/Atom"><title>Latest Filings</title>
+<entry><title>4 - AAR CORP (0000001750) (Issuer)</title><link rel="alternate" type="text/html" href="https://www.sec.gov/Archives/edgar/data/1750/000112760225001055/0001127602-25-001055-index.htm"/>
+<summary type="html"> &lt;b&gt;Filed:&lt;/b&gt; 2025-01-10 &lt;b&gt;AccNo:&lt;/b&gt; 0001127602-25-001055</summary><updated>2025-01-10T16:07:30-05:00</updated>
+<category scheme="https://www.sec.gov/" label="form type" term="4"/><id>urn:tag:sec.gov,2008:accession-number=0001127602-25-001055</id></entry></feed>`;
 
 function fakeClient(routes) {
   const stats = { requests: 0, bytes: 0 };
@@ -43,8 +51,9 @@ test('dirigeants : portefeuille puis index quotidien, dédoublonnage, échec ret
     ['CIK0000001750', () => ({ cik: '1750', name: 'AAR CORP', filings: { recent: {
       accessionNumber: ['0001127602-25-001055'], form: ['4'], filingDate: ['2025-01-10'], primaryDocument: ['xslF345X05/form4.xml'] } } })],
     ['/000112760225001055/form4.xml', url => { fetched.push(url); return extractOwnershipXML(submission).xml; }],
+    ['getcurrent', () => secFeed],
     ['form.20250110.idx', () => index],
-    ['form.20250109.idx', notFound],
+    ['form.2025010', forbidden],
     ['edgar/data/1/0000000001-25-000001.txt', url => { fetched.push(url); return notFound(); }],
     ['edgar/data/1750/0001127602-25-001055.txt', url => { fetched.push(url); return submission; }],
     ['timelinevolraw', () => ({ timeline: [{ data: [] }] })],
@@ -65,7 +74,10 @@ test('dirigeants : portefeuille puis index quotidien, dédoublonnage, échec ret
   assert.equal(v.url, 'https://www.sec.gov/Archives/edgar/data/1750/000112760225001055/xslF345X05/form4.xml');
   assert.equal(pub.parSociete.aar.length, 1);
   const days = Object.fromEntries(pub.couverture.index.map(d => [d.jour, d]));
-  assert.equal(days['2025-01-09'].statut, 'absent');
+  assert.deepEqual(Object.keys(days), ['2025-01-06', '2025-01-07', '2025-01-08', '2025-01-09', '2025-01-10']);
+  assert.equal(days['2025-01-09'].statut, 'absent', 'index non publié (403) : absent, pas une panne');
+  const status = JSON.parse(await readFile(path.join(dir, 'public/status.json'), 'utf8'));
+  assert.equal(status.sources.sec.errors, 1, 'seule l’erreur du dépôt introuvable compte');
   assert.deepEqual([days['2025-01-10'].statut, days['2025-01-10'].documents, days['2025-01-10'].restants], ['ok', 2, 1]);
 
   const md = await readFile(path.join(dir, 'public/bulletin.md'), 'utf8');
@@ -75,7 +87,7 @@ test('dirigeants : portefeuille puis index quotidien, dédoublonnage, échec ret
   assert.match(md, /opération du 10 janv\. 2025, déposée le 10 janv\. 2025/);
   assert.match(html, /CAO &amp; Secretary/);
   assert.match(feed, /<title>Vente [^<]*AAR CORP \(AIR\)/);
-  for (const output of [md, html, feed, JSON.stringify(pub)]) assert.ok(!output.includes('—'), 'tiret cadratin interdit');
+  for (const output of [md, html, feed, JSON.stringify(pub)]) assert.ok(!output.includes('\u2014'), 'tiret cadratin interdit');
 
   // Deuxième passage : l'index déjà lu n'est pas redemandé ; le dépôt en échec est retenté une fois.
   const before = fetched.length;
