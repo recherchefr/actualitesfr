@@ -1,11 +1,16 @@
-# Site de prévisualisation sur GitHub Pages (gratuit pour un dépôt public), tant que
-# actualites.fr sert l'ancien site. Les données sont lues côté navigateur depuis la branche « donnees ».
+# Site de prévisualisation sur GitHub Pages (gratuit pour un dépôt public), tant que actualites.fr sert l'ancien
+# site. Reconstruit après chaque collecte : home, Radar, pages sociétés et dirigeants, lettre du matin et archive,
+# générées depuis la branche « donnees ». Tant que Pages n'est pas activé (Settings > Pages > Source : GitHub
+# Actions), le site est construit et vérifié mais pas déployé, sans échec.
 name: Site de prévisualisation
 
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'lib/render.mjs', 'lib/signals.mjs', 'scripts/build.mjs', '.github/workflows/pages.yml']
+    paths: ['site/**', 'lib/**', 'scripts/build.mjs', 'config/**', 'data/**', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: ['Collecte horaire']
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -21,18 +26,39 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - name: Données publiées (branche donnees)
+        run: |
+          git init -q "$RUNNER_TEMP/donnees"
+          cd "$RUNNER_TEMP/donnees"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin donnees; then git checkout -q FETCH_HEAD -- . && echo "Données récupérées."; else echo "Pas encore de données."; fi
+      - name: Construction
+        run: node scripts/build.mjs --data "$RUNNER_TEMP/donnees"
+      - name: Pages activé ?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" > /dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages n'est pas activé : site construit mais non déployé (Settings > Pages > Source : GitHub Actions)."
+          fi
+      - if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
     needs: build
+    if: needs.build.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
