@@ -18,7 +18,7 @@ Journal (entrée la plus récente en premier).
 | Lecture prudente | Requalifiés : achats automatiques ESPP, réinvestissement de dividendes, plan retraite (sortis des achats et des achats groupés : les 30 « acheteurs » TSMC du 9 déc. étaient l'ESPP) ; signalés : ventes pour régler l'impôt, date d'opération postérieure à la déclaration (Eramet). Proches d'un dirigeant (personnes physiques) : nom non repris, aucune page. |
 | Élus américains | Chambre des représentants (STOCK Act) branchée (PR #11) : index annuel du Clerk relu toutes les 6 h, rapports PTR des 60 derniers jours, 25 par passage. Constaté en production le 9 déc. à 21:21 UTC : 26 appels sans erreur, 20 rapports lus, 5 sur papier signalés, 152 opérations dans `public/congres.json`. Page `elus/` et section de la home. Sénat non couvert (site soumis à acceptation de conditions d'utilisation : décision du porteur du projet). Partie gratuite uniquement (5 U.S.C. § 13107(c)). |
 | Milliardaires | Page `milliardaires/` : 200 fortunes Forbes 2026, 32 reliées par CIK relevé le 9 déc. sur les pages « Ownership » de la SEC, 3 familles par règle AMF (LVMH, L'Oréal, Kering), 31 groupes cotés suivis (`config/milliardaires.json`). Déclarations conjointes (fonds Blackstone, Berkshire) et détention indirecte signalées. Collecte : lignes de ces personnes et groupes gardées 400 jours (portée `milliardaire`, 10 lignes requalifiées constatées à 21:21 UTC). |
-| Pied de page et pages légales | Pied de page commun (home injectée au build, pages) ; pages `a-propos/`, `methode/`, `sources/`, `corrections/`, `mentions-legales/`, `cgu/`, `confidentialite/`, adaptées de `legal.json` de l'ancien site. Directeur de la publication écrit « Pierre Thonet » (l'ancien site portait « Pierre Thoney ») : à confirmer par le porteur du projet. |
+| Pied de page et pages légales | Pied de page commun (home injectée au build, pages) ; pages `a-propos/`, `methode/`, `sources/`, `corrections/`, `mentions-legales/`, `cgu/`, `confidentialite/`, adaptées de `legal.json` de l'ancien site. Directeur de la publication : « Pierre Thoney », orthographe confirmée par le porteur du projet le 9 déc. 2026 (22:41, heure de Bruxelles). |
 | X | Désactivé (pas de compte développeur ni de budget). |
 | Coûts | 0 € constaté. |
 | Ancien dépôt | `verityWt/actualites-milliards` : 6 commits locaux de Claude jamais poussés (jeton invalide). Leur contenu est repris ici ; l'ancien dépôt n'est plus la source de vérité du chantier. |
@@ -31,7 +31,7 @@ Journal (entrée la plus récente en premier).
 4. Outil de lettre d'information (offre gratuite) et adresse d'expédition.
 5. Bascule du domaine actualites.fr vers ce site (et compte Cloudflare) : plus tard, sur validation.
 6. Avis juridique : RGPD pour l'offre Pro ; élus américains.
-7. Mentions légales : confirmer l'orthographe du directeur de la publication (« Pierre Thonet » écrit ici, « Pierre Thoney » sur l'ancien site) et l'usage public de contact@actualites.fr ; numéro de téléphone de l'hébergeur GitHub non repris faute de source officielle.
+7. Mentions légales : confirmer l'usage public de contact@actualites.fr ; numéro de téléphone de l'hébergeur GitHub non repris faute de source officielle.
 8. Sénat américain : son site (efdsearch.senate.gov) impose d'accepter des conditions d'utilisation avant tout accès. Accepter ces conditions au nom du projet est une décision du porteur du projet.
 
 ## Priorités
@@ -59,6 +59,12 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 21:45 UTC, Claude (Opus 5.5) : directeur de la publication
+- Demande du porteur du projet : écrire « Pierre Thoney » dans les mentions légales.
+- Fait : `lib/institution.mjs`, test ajouté dans `test/site.test.mjs`, état courant et décisions en attente mis à jour.
+- Tests exécutés : `npm test` → 74 réussis, 0 échec (dont la nouvelle assertion sur les mentions légales).
+- Prochaine priorité : inchangée (lettre du 10 déc., remplissage des élus, formulaire 144).
 
 ### 2026-12-09 21:40 UTC, Claude (Opus 5.5) : élus américains, milliardaires, pied de page et pages légales
 - Demandes du porteur du projet : pied de page complet comme les grands sites financiers ; suivi des achats et ventes des personnes tenues de déclarer aux États-Unis ; partie milliardaires et leurs groupes, en reprenant les données de l'ancien site.
