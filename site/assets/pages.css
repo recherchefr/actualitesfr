@@ -79,6 +79,10 @@ ol.letter p{margin:2px 0}
 .src-item p{margin:0 0 8px}
 code{font-size:.92em;background:var(--pale);padding:1px 5px;border-radius:2px}
 /* Élus et milliardaires */
+.suite-tbl{margin:10px 0 0}
+.suite-tbl>summary{cursor:pointer;font-weight:600;color:var(--vert);padding:10px 0;list-style-position:inside}
+.suite-tbl>summary:hover{color:var(--achat)}
+.suite-tbl[open]>summary{margin-bottom:8px}
 .tick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--vert);border:1px solid var(--vert);border-radius:2px;padding:0 5px;vertical-align:1px}
 .tick a{text-decoration:none}
 .note-legale{border-left:3px solid var(--or);background:var(--pale);padding:10px 14px;margin:0 0 8px;max-width:880px}

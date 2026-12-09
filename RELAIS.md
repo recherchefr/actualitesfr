@@ -8,7 +8,7 @@ Journal (entrée la plus récente en premier).
 | Élément | État vérifié |
 |---|---|
 | Dépôt | `recherchefr/actualitesfr`, public, créé le 9 déc. 2026 par le porteur du projet. Import initial du moteur, du site et des docs depuis `verityWt/actualites-milliards` (dossier `intelligence/`, branche `intelligence-v1`), sans l'historique de l'ancien site. |
-| Tests | `npm test` : 54 réussis, 0 échec, 0 ignoré (9 déc., environnement Claude et CI GitHub sur PR #5). |
+| Tests | `npm test` : 74 réussis, 0 échec, 0 ignoré (9 déc. 21:40 UTC, environnement Claude ; CI GitHub verte sur PR #11). |
 | Collecte | Workflow `collect.yml` horaire (cron :17) vers la branche `donnees`, exécutions réelles constatées le 9 déc. (17:35, 17:43, 17:55, 18:05 UTC à la main ; 19:27 UTC première exécution planifiée constatée). À 19:27 la SEC a répondu 429 dès le premier appel (12 appels ignorés par le coupe-circuit) : à surveiller, l'adresse partagée de GitHub Actions peut être limitée par la SEC. GDELT : budget de 8 appels par exécution et pause de 3 h après un 429 (constaté à 18:05 : pause jusqu'à 21:05 UTC). Index EDGAR des 2 à 4 déc. en erreur avant le correctif de PR #4 : relus automatiquement 3 h après (à constater). |
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
 | AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
@@ -16,6 +16,9 @@ Journal (entrée la plus récente en premier).
 | Site | Home v2 corrigée (Wendel : remise d'actions de performance, pas un achat). Pages générées depuis la branche `donnees` (PR #5) : `societe/<slug>/`, `dirigeant/<slug>/`, annuaires `societes/` et `dirigeants/`, lettre du matin `lettre/<date>/` (HTML et Markdown) et archive `lettre/`. Workflow Pages : reconstruit après chaque collecte ; tant que Pages n'est pas activé, construit sans déployer (constaté le 9 déc., run 48373528093 : 151 sociétés, 305 déclarants, déploiement ignoré). Aperçu complet publié sur l'artefact privé du porteur du projet. |
 | Lettre du matin | Arrêtée par la collecte dans `public/lettres/<date>.json` au premier passage après 6 h (Paris) chaque jour ouvré, jamais réécrite ; attente jusqu'à 10 h si SEC ou AMF en retard, puis publication avec avertissement. Première lettre attendue le 10 déc. 2026 (à constater). Aucun envoi par e-mail. |
 | Lecture prudente | Requalifiés : achats automatiques ESPP, réinvestissement de dividendes, plan retraite (sortis des achats et des achats groupés : les 30 « acheteurs » TSMC du 9 déc. étaient l'ESPP) ; signalés : ventes pour régler l'impôt, date d'opération postérieure à la déclaration (Eramet). Proches d'un dirigeant (personnes physiques) : nom non repris, aucune page. |
+| Élus américains | Chambre des représentants (STOCK Act) branchée (PR #11) : index annuel du Clerk relu toutes les 6 h, rapports PTR des 60 derniers jours, 25 par passage. Constaté en production le 9 déc. à 21:21 UTC : 26 appels sans erreur, 20 rapports lus, 5 sur papier signalés, 152 opérations dans `public/congres.json`. Page `elus/` et section de la home. Sénat non couvert (site soumis à acceptation de conditions d'utilisation : décision du porteur du projet). Partie gratuite uniquement (5 U.S.C. § 13107(c)). |
+| Milliardaires | Page `milliardaires/` : 200 fortunes Forbes 2026, 32 reliées par CIK relevé le 9 déc. sur les pages « Ownership » de la SEC, 3 familles par règle AMF (LVMH, L'Oréal, Kering), 31 groupes cotés suivis (`config/milliardaires.json`). Déclarations conjointes (fonds Blackstone, Berkshire) et détention indirecte signalées. Collecte : lignes de ces personnes et groupes gardées 400 jours (portée `milliardaire`, 10 lignes requalifiées constatées à 21:21 UTC). |
+| Pied de page et pages légales | Pied de page commun (home injectée au build, pages) ; pages `a-propos/`, `methode/`, `sources/`, `corrections/`, `mentions-legales/`, `cgu/`, `confidentialite/`, adaptées de `legal.json` de l'ancien site. Directeur de la publication écrit « Pierre Thonet » (l'ancien site portait « Pierre Thoney ») : à confirmer par le porteur du projet. |
 | X | Désactivé (pas de compte développeur ni de budget). |
 | Coûts | 0 € constaté. |
 | Ancien dépôt | `verityWt/actualites-milliards` : 6 commits locaux de Claude jamais poussés (jeton invalide). Leur contenu est repris ici ; l'ancien dépôt n'est plus la source de vérité du chantier. |
@@ -28,6 +31,8 @@ Journal (entrée la plus récente en premier).
 4. Outil de lettre d'information (offre gratuite) et adresse d'expédition.
 5. Bascule du domaine actualites.fr vers ce site (et compte Cloudflare) : plus tard, sur validation.
 6. Avis juridique : RGPD pour l'offre Pro ; élus américains.
+7. Mentions légales : confirmer l'orthographe du directeur de la publication (« Pierre Thonet » écrit ici, « Pierre Thoney » sur l'ancien site) et l'usage public de contact@actualites.fr ; numéro de téléphone de l'hébergeur GitHub non repris faute de source officielle.
+8. Sénat américain : son site (efdsearch.senate.gov) impose d'accepter des conditions d'utilisation avant tout accès. Accepter ces conditions au nom du projet est une décision du porteur du projet.
 
 ## Priorités
 
@@ -36,7 +41,7 @@ Journal (entrée la plus récente en premier).
 3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
 4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
 5. FSMA (Belgique).
-6. 13F trimestriel ; élus américains (section gratuite).
+6. 13F trimestriel ; Sénat américain si le porteur du projet accepte les conditions d'accès.
 7. X Spaces et publications, derrière le plafond budgétaire.
 
 ## Modèle d'entrée de relais
@@ -54,6 +59,17 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-09 21:40 UTC, Claude (Opus 5.5) : élus américains, milliardaires, pied de page et pages légales
+- Demandes du porteur du projet : pied de page complet comme les grands sites financiers ; suivi des achats et ventes des personnes tenues de déclarer aux États-Unis ; partie milliardaires et leurs groupes, en reprenant les données de l'ancien site.
+- Commits : `bc0b31f` (adaptateur Chambre), `5b467cd` puis PR #11 fusionnée `166605d` ; finitions sur `claude/finitions-elus-milliardaires` (home : une ligne par fortune et par dépôt, bons du Trésor lisibles ; tableaux longs repliés).
+- Tests exécutés : `npm test` → 74 réussis, 0 échec (dont `test/congres.test.mjs` 6 et `test/site.test.mjs` 8, sur rapports PTR réels). CI GitHub verte sur PR #11 (run 48407797776).
+- Collecte réelle : oui. Locale (environnement Claude, Chambre seule) : 80 rapports, 66 lus (555 opérations), 14 sur papier. Production : collecte lancée à la main à 21:21 UTC, `house` 26 appels sans erreur, 20 rapports, 152 opérations, 5 rapports papier ; SEC 316 appels sans erreur ; AMF OK ; GDELT partiel (1 erreur).
+- Vérifications : un rapport signalé hors délai (Hageman, WY00, 20035776, déposé le 23 nov. pour des opérations de février à septembre) relu dans son PDF : dates conformes. CIK des 32 fortunes relevés sur les pages « Ownership » de la SEC (sorties conservées dans l'environnement de travail, synthèse dans `config/milliardaires.json`).
+- Déploiement constaté : non (GitHub Pages toujours inactif ; build post-collecte constaté, run 48408832930 : 318 sociétés, 504 déclarants, 152 opérations d'élus, 20 déclarations de milliardaires). Aperçu republié sur l'artefact privé.
+- Coûts et quotas : aucun.
+- Non fait / bloqué : Sénat (conditions d'accès à accepter par le porteur du projet) ; numéro de téléphone de GitHub dans les mentions légales (pas de source officielle) ; Belgique retirée des textes de la home tant que la FSMA n'est pas branchée.
+- Prochaine priorité : constater la lettre du 10 déc. et le remplissage des élus (25 rapports par heure), puis formulaire 144.
 
 ### 2026-12-09 20:50 UTC, Claude (Opus 5.5) : scan visible, Wall Street en avant, journal d'analyse
 - Demandes du porteur du projet : nom Actualites.fr sans accent, préciser « actualités financières », mettre Wall Street en avant, montrer le scan et l'analyse (scans en cours, radar, comptes à rebours, infos qui se mettent à jour).

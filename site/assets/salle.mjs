@@ -286,11 +286,17 @@ const fourchette = o => (typeof o.min !== 'number' ? 'montant non lu' : o.plus |
 // Nom court d'un titre pour la home (« NVIDIA Corporation - Common Stock » -> « NVIDIA ») ; la page Élus garde le nom déclaré.
 const NOMS_ACTIF = s => String(s || '').replace(/\s+-\s+.*$/, '').replace(/\s+(Class [A-Z]\s+)?(Common Stock|Ordinary Shares|Common Shares)\b.*$/i, '')
   .replace(/,?\s+(Inc\.?|Incorporated|Corporation|Corp\.?|Company|plc|Ltd\.?)(\s.*)?$/i, '').trim();
+// Titre sans symbole : bons du Trésor américain rendus lisibles (« US Treas Bills ... Mat 2/25/2027 »).
+const titreLibre = a => {
+  if (!/^U\.?S\.?\s+Treas/i.test(a || '')) return a;
+  const m = /Mat\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/i.exec(a);
+  return 'Bons du Trésor américain' + (m ? ` (échéance ${m[2]}/${m[1]}/${m[3]})` : '');
+};
 function eluItem(o) {
   const li = el('li');
   const head = el('span');
   if (o.ticker) { head.appendChild(el('b', '', o.ticker)); head.appendChild(document.createTextNode(NOMS_ACTIF(o.actif))); }
-  else head.appendChild(el('b', '', o.actif));
+  else head.appendChild(el('b', '', titreLibre(o.actif)));
   li.appendChild(head);
   li.appendChild(el('span', 'amt', fourchette(o)));
   const qui = `${o.membre}${o.etat ? ' (' + o.etat + ')' : ''}${o.detenteur && o.detenteur !== 'l’élu' ? ', détenu par : ' + o.detenteur : ''}`;
@@ -325,7 +331,7 @@ function drawMilliardaires(m) {
       const li = el('li');
       const head = el('span');
       const b = el('b', '', d.nom); head.appendChild(b);
-      if (d.rang) head.appendChild(document.createTextNode(`n° ${d.rang} Forbes`));
+      if (d.rang) head.appendChild(el('small', 'muted', `n° ${d.rang} Forbes`));
       li.appendChild(head);
       li.appendChild(el('span', 'amt', typeof d.valeur === 'number' ? money(d.valeur, d.devise) : typeof d.titres === 'number' ? nf.format(d.titres) + ' titres' : ''));
       const quoi = `${d.nature}${d.societe ? ', ' + d.societe : ''}`;
