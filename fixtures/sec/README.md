@@ -15,3 +15,11 @@ Les documents EDGAR sont publics. Ils servent uniquement aux tests : ne jamais l
 
 URL SEC d'origine : non indiquée par le dépôt source pour les fichiers XML. Pour la soumission AAR Corp,
 le numéro d'enregistrement `0001127602-25-001055` figure dans le document lui-même.
+
+## Documents téléchargés directement depuis sec.gov (9 décembre 2026)
+
+| Fichier | URL d'origine | Contenu | SHA-256 |
+|---|---|---|---|
+| `flux-derniers-depots-20261209.xml` | `https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&owner=only&start=0&count=100&output=atom` | Flux « Latest Filings » du 9 déc. 2026, 12:39 heure de New York : 100 entrées, 50 dépôts Form 4 et 4/A | `f130d84dd4a38aadc3558dbc1fe8b4ad96a4ad40bebf393011d04d3c1be005d5` |
+| `form4-tesla-2026-12-08.xml` | `https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/tm2631517-1_4seq1.xml` | Form 4, Tesla, Vaibhav Taneja (directeur financier) : exercice le 5 déc., vente le 7 déc. | `350d79b8d92da8d1cbcd1c9d5ff26f1cff51adcffc4dafc4cce296830c704008` |
+| `form4-nvidia-2026-11-19.xml` | `https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/wk-form4_1795470863.xml` | Form 4, Nvidia, Timothy S. Teter : plusieurs ventes le 19 nov. à des prix différents | `c7ee40386d6a142d3c644acc348ce994aaf1f57a1ce8207fa40e0b9148f73077` |

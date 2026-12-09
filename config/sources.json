@@ -26,10 +26,10 @@
       "id": "sec-dirigeants",
       "name": "SEC EDGAR, formulaires 4 (XML) et index quotidien par type de formulaire",
       "status": "active_if_identified",
-      "use": "Transactions déclarées par les dirigeants, administrateurs et actionnaires de plus de 10 % : portefeuille suivi (tous codes, 400 jours) et ensemble du marché américain (achats P et ventes S, 21 jours), via https://www.sec.gov/Archives/edgar/daily-index/.",
+      "use": "Transactions déclarées par les dirigeants, administrateurs et actionnaires de plus de 10 % : portefeuille suivi (tous codes, 400 jours) et ensemble du marché américain (achats P et ventes S, 21 jours) via le flux « Latest Filings » (owner=only, au fil de l'eau) et l'index quotidien https://www.sec.gov/Archives/edgar/daily-index/ (rattrapage, publié avec plusieurs jours de retard).",
       "license": "Données publiques de l'administration fédérale américaine, accès gratuit.",
       "termsUrl": "https://www.sec.gov/os/accessing-edgar-data",
-      "limits": "Même User-Agent identifié que data.sec.gov ; cadence locale de 4 requêtes par seconde sur www.sec.gov ; 120 documents au plus par exécution (variable INSIDER_MAX_DOCS) ; marché entier désactivable (INSIDER_MARKET=0).",
+      "limits": "Même User-Agent identifié que data.sec.gov ; cadence locale de 4 requêtes par seconde sur www.sec.gov ; 300 documents au plus par exécution (variable INSIDER_MAX_DOCS) ; marché entier désactivable (INSIDER_MARKET=0). Un index non publié répond 403 AccessDenied : traité comme absent.",
       "cost": "0 €"
     },
     {
