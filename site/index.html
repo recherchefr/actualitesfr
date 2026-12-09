@@ -350,7 +350,9 @@ footer{border-top:1px solid #E3E6EB;padding:26px 0;font-size:13px;color:#4B5563}
       item.appendChild(el('span', 'amt', typeof t.value === 'number' ? fmt(t.value, eur) : ''));
       var p = el('p');
       p.appendChild(el('strong', '', (t.issuer && t.issuer.name) || 'Émetteur'));
-      p.appendChild(document.createTextNode(' · ' + (owner.name || 'Déclarant') + (owner.roles && owner.roles.length ? ', ' + owner.roles[0] : '') + (eur ? ' · France' : ' · États-Unis')));
+      // Proche d'un dirigeant (personne physique) : nom non repris (même règle que lib/render.mjs).
+      var rel = /^(.*?)\s+personne\s+(?:étroitement\s+)?li[ée]e\s+à\s+(.+)$/i.exec(owner.name || '');
+      p.appendChild(document.createTextNode(' · ' + (rel ? 'Personne liée à ' + rel[2] : owner.name || 'Déclarant') + (owner.roles && owner.roles.length ? ', ' + owner.roles[0] : '') + (eur ? ' · France' : ' · États-Unis')));
       item.appendChild(p);
       if (t.lignes > 1) item.appendChild(el('span', 'flag', t.lignes + ' ordres regroupés'));
       if ((t.flags || []).indexOf('lie_plan') >= 0) item.appendChild(el('span', 'flag', 'Liée à un plan d’actions de performance'));

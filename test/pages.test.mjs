@@ -146,3 +146,20 @@ test('Rapprochement prudent : homonymes AMF de deux sociétés séparés ; décl
   assert.deepEqual([a.dateDebut, a.date], ['2026-12-07', '2026-12-08']);
   assert.equal(merged.length, 2);
 });
+
+test('Proche d’un dirigeant (personne physique) : nom non repris, ni page ni lien ; personne morale liée inchangée', () => {
+  // Lignes fictives ; forme du nom identique aux déclarations AMF réelles (« Prénom NOM personne liée à … »).
+  const base = { source: 'amf', filingDate: '2026-12-09', date: '2026-12-08', direction: 'achat', code: 'AMF', codeLabel: 'Achat sur le marché',
+    shares: 10, price: 10, value: 100, currency: 'Euro', flags: [], issuer: { name: 'SOCIETE C', lei: 'LEIC0000000000000001', isin: null } };
+  const rows = [
+    { ...base, id: 'r1', accession: '2026DD0000011', url: 'https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD0000011/A.pdf',
+      owners: [{ cik: 'x', name: 'Prénomfictif DUPONT personne liée à Jean DUPONT', roles: ['Administrateur'] }] },
+    { ...base, id: 'r2', accession: '2026DD0000012', url: 'https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD0000012/A.pdf',
+      owners: [{ cik: 'y', name: 'HOLDING DUPONT SAS', roles: ['Administrateur'] }] },
+  ];
+  const { files } = buildPages({ rows, portfolio: { companies: [] }, billionaires: {}, nowIso: '2026-12-10T06:00:00Z' });
+  const page = files['societe/societe-c/index.html'];
+  assert.match(page, /Personne liée à Jean DUPONT/);
+  assert.ok(!Object.values(files).join('').includes('Prénomfictif'));
+  assert.deepEqual(Object.keys(files).filter(f => f.startsWith('dirigeant/')), ['dirigeant/holding-dupont-sas/index.html']);
+});
