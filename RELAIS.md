@@ -8,11 +8,13 @@ Journal (entrée la plus récente en premier).
 | Élément | État vérifié |
 |---|---|
 | Dépôt | `recherchefr/actualitesfr`, public, créé le 9 déc. 2026 par le porteur du projet. Import initial du moteur, du site et des docs depuis `verityWt/actualites-milliards` (dossier `intelligence/`, branche `intelligence-v1`), sans l'historique de l'ancien site. |
-| Tests | `npm test` : 46 réussis, 0 échec (9 déc., environnement Claude et GitHub Actions). |
-| Collecte | Workflow `collect.yml` horaire vers la branche `donnees`. Première exécution réelle : à constater après la poussée initiale. |
+| Tests | `npm test` : 54 réussis, 0 échec, 0 ignoré (9 déc., environnement Claude et CI GitHub sur PR #5). |
+| Collecte | Workflow `collect.yml` horaire (cron :17) vers la branche `donnees`, exécutions réelles constatées le 9 déc. (17:35, 17:43, 17:55, 18:05 UTC). GDELT : budget de 8 appels par exécution et pause de 3 h après un 429 (constaté à 18:05 : pause jusqu'à 21:05 UTC). Index EDGAR des 2 à 4 déc. en erreur avant le correctif de PR #4 : relus automatiquement 3 h après (à constater). |
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
 | AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
-| Site | Home v2 corrigée : exemples vérifiés sur les PDF AMF et XML SEC ; Wendel n'est plus présenté comme un achat (remise d'actions de performance). Prévisualisation GitHub Pages : activation demandée au porteur du projet (Settings > Pages > GitHub Actions), mon accès ne le permet pas. |
+| Site | Home v2 corrigée (Wendel : remise d'actions de performance, pas un achat). Pages générées depuis la branche `donnees` (PR #5) : `societe/<slug>/`, `dirigeant/<slug>/`, annuaires `societes/` et `dirigeants/`, lettre du matin `lettre/<date>/` (HTML et Markdown) et archive `lettre/`. Workflow Pages : reconstruit après chaque collecte ; tant que Pages n'est pas activé, construit sans déployer (constaté le 9 déc., run 48373528093 : 151 sociétés, 305 déclarants, déploiement ignoré). Aperçu complet publié sur l'artefact privé du porteur du projet. |
+| Lettre du matin | Arrêtée par la collecte dans `public/lettres/<date>.json` au premier passage après 6 h (Paris) chaque jour ouvré, jamais réécrite ; attente jusqu'à 10 h si SEC ou AMF en retard, puis publication avec avertissement. Première lettre attendue le 10 déc. 2026 (à constater). Aucun envoi par e-mail. |
+| Lecture prudente | Requalifiés : achats automatiques ESPP, réinvestissement de dividendes, plan retraite (sortis des achats et des achats groupés : les 30 « acheteurs » TSMC du 9 déc. étaient l'ESPP) ; signalés : ventes pour régler l'impôt, date d'opération postérieure à la déclaration (Eramet). Proches d'un dirigeant (personnes physiques) : nom non repris, aucune page. |
 | X | Désactivé (pas de compte développeur ni de budget). |
 | Coûts | 0 € constaté. |
 | Ancien dépôt | `verityWt/actualites-milliards` : 6 commits locaux de Claude jamais poussés (jeton invalide). Leur contenu est repris ici ; l'ancien dépôt n'est plus la source de vérité du chantier. |
@@ -28,9 +30,10 @@ Journal (entrée la plus récente en premier).
 
 ## Priorités
 
-1. GDELT renvoie 429 depuis GitHub Actions : espacer ou réduire les requêtes.
-2. Pages société et dirigeant statiques ; lettre du matin (gabarit et archive web).
-4. Schedule 13D et 13G, formulaire 144.
+1. Constater la première lettre arrêtée (10 déc., après 05:00 UTC) et la relecture des index EDGAR des 2 à 4 déc.
+2. Schedule 13D et 13G, formulaire 144 (intentions de vente : signal de liquidité avant la vente).
+3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
+4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
 5. FSMA (Belgique).
 6. 13F trimestriel ; élus américains (section gratuite).
 7. X Spaces et publications, derrière le plafond budgétaire.
@@ -51,6 +54,16 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-09 18:25 UTC, Claude (Opus 5.5) : index EDGAR réparé, GDELT sous budget, pages et lettre du matin
+- Commits : PR #4 `8f6b962` (index EDGAR à en-tête sur deux lignes, GDELT sous budget avec pause) ; PR #5 `f278ad2` (pages sociétés et dirigeants, lettre du matin, lecture prudente renforcée, proches non nommés).
+- Tests exécutés : `npm test` → 54 réussis, 0 échec (local) ; CI GitHub sur PR #5 : 54 réussis, 0 échec, 0 ignoré.
+- Collecte réelle : oui, 18:05 UTC (déclenchée à la main après PR #4) : SEC 15 OK, AMF 41 OK, 0 erreur ; GDELT 429 puis pause jusqu'à 21:05 UTC. Bogue trouvé sur données réelles : les index quotidiens EDGAR de décembre 2026 étaient tous rejetés (en-tête sur deux lignes) ; vérifié corrigé sur les index réels du 2 déc. (870 dépôts) et du 4 déc. (526).
+- Contrôles sur données réelles : 30 achats TSMC du 9 déc. = achats ESPP par l'administrateur du plan (notes F1) ; Eramet, « 25 novembre 2027 » tel que déclaré (PDF 2026DD1164472) ; noms AMF « AUBEPAR INDUSTRIES SE SE » et « KITIS Président » tels que déclarés.
+- Déploiement constaté : workflow Pages vert sur main (construit, non déployé : Pages pas activé). Aperçu complet (home, lettre d'essai marquée « aperçu », 151 sociétés, 305 déclarants) publié sur l'artefact privé.
+- Coûts et quotas : aucun.
+- Non fait / bloqué : GitHub Pages (activation par le porteur du projet) ; première lettre réelle à constater le 10 déc.
+- Prochaine priorité : constater la lettre du 10 déc., puis Schedule 13D/13G et formulaire 144.
+
 ### 2026-12-09 18:05 UTC, Claude (Opus 5.5) : constat de la collecte avec AMF
 - Commits : PR #2 `0360623` fusionnée après CI verte (46 tests, 0 échec, conversion PDF testée sur le runner).
 - Collecte réelle : GitHub Actions, 17:55 UTC : SEC 71 appels OK, 0 erreur ; AMF 61 appels OK, 0 erreur ; GDELT 429 ; 94 transactions ajoutées. `dirigeants.json` publié : États-Unis 20 achats et 20 ventes classés ; France 60 déclarations lues, 18 cessions, 19 achats ou souscriptions, 7 remises d'actions de performance, 6 déclarations tardives.
@@ -58,7 +71,7 @@ Journal (entrée la plus récente en premier).
 - Coûts et quotas : aucun.
 - Prochaine priorité : pages société et dirigeant, lettre du matin.
 
-### 2026-12-09 19:30 UTC, Claude (Opus 5.5) : validation réelle, flux SEC, lecteur AMF, home corrigée
+### 2026-12-09 17:50 UTC (heure approximative, corrigée), Claude (Opus 5.5) : validation réelle, flux SEC, lecteur AMF, home corrigée
 - Commits : PR #1 `3ef699b` (Form 4 au fil de l'eau, index absent non bloquant, ordres regroupés) ; PR #2 (lecteur AMF, section France, home corrigée).
 - Tests exécutés : `npm test` → 46 réussis, 0 échec ; CI GitHub verte sur PR #1.
 - Collecte réelle : oui. GitHub Actions (17:35 UTC) : SEC 133 appels OK, GLEIF 22/22, GDELT 429. Environnement Claude : flux SEC du jour, 25 dépôts lus sur 25 ; AMF, 40 déclarations lues, 0 erreur.

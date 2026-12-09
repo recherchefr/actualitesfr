@@ -7,6 +7,7 @@ Branche générée automatiquement par le workflow `Collecte horaire` du dépôt
 - `public/bulletin.html` et `public/bulletin.md` : bulletin de veille daté.
 - `public/alertes.xml` : flux Atom des documents officiels des 7 derniers jours, des achats et ventes de dirigeants du portefeuille et des hausses de couverture.
 - `public/dirigeants.json` : « Qui achète, qui vend » : États-Unis (formulaires 4, en dollars : plus gros achats P et ventes S sur 7 jours, regroupés par dépôt, achats et ventes groupés) et `france` (déclarations AMF, en euros : cessions, achats et souscriptions, remises d'actions de performance, déclarations tardives) ; dernières opérations par société suivie ; couverture des sources.
+- `public/lettres/AAAA-MM-JJ.json` : lettre du matin arrêtée le jour J à 6 h (heure de Paris) avec les déclarations publiées depuis le jour ouvré précédent ; jamais réécrite. Le site en tire les pages `lettre/`.
 - `state/records.json` : état incrémental (dédoublonnage, dates de première et dernière observation).
 
 Sources et conditions :
