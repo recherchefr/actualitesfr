@@ -1,0 +1,539 @@
+{
+ "version": 1,
+ "verifieLe": "2026-12-09",
+ "methode": "Identifiant CIK du déclarant relevé sur la page « Ownership » de la SEC de chaque émetteur (https://www.sec.gov/cgi-bin/own-disp?action=getissuer&CIK=<émetteur>), consultée le 9 décembre 2026. Seule la personne nommée dans le classement Forbes est rattachée : ni ses proches, ni ses trusts, ni ses sociétés.",
+ "sec": {
+  "Elon Musk": [
+   {
+    "cik": "0001494730",
+    "emetteurCik": "0001318605",
+    "emetteur": "Tesla, Inc.",
+    "nomSEC": "Musk Elon",
+    "derniereDeclaration": "2026-06-16",
+    "relation": "director, 10 percent owner, officer: CEO"
+   }
+  ],
+  "Larry Page": [
+   {
+    "cik": "0001295231",
+    "emetteurCik": "0001652044",
+    "emetteur": "Alphabet Inc.",
+    "nomSEC": "Page Lawrence",
+    "derniereDeclaration": "2022-04-19",
+    "relation": "director, 10 percent owner"
+   }
+  ],
+  "Sergey Brin": [
+   {
+    "cik": "0001295032",
+    "emetteurCik": "0001652044",
+    "emetteur": "Alphabet Inc.",
+    "nomSEC": "Sergey Brin",
+    "derniereDeclaration": "2026-11-30",
+    "relation": "director, 10 percent owner"
+   }
+  ],
+  "Jeff Bezos": [
+   {
+    "cik": "0001043298",
+    "emetteurCik": "0001018724",
+    "emetteur": "AMAZON COM INC",
+    "nomSEC": "BEZOS JEFFREY P",
+    "derniereDeclaration": "2026-11-12",
+    "relation": "director, officer: Executive Chair"
+   }
+  ],
+  "Mark Zuckerberg": [
+   {
+    "cik": "0001548760",
+    "emetteurCik": "0001326801",
+    "emetteur": "Meta Platforms, Inc.",
+    "nomSEC": "Zuckerberg Mark",
+    "derniereDeclaration": "2026-11-04",
+    "relation": "director, 10 percent owner, officer: COB and CEO"
+   }
+  ],
+  "Larry Ellison": [
+   {
+    "cik": "0000901999",
+    "emetteurCik": "0001318605",
+    "emetteur": "Tesla, Inc.",
+    "nomSEC": "ELLISON LAWRENCE JOSEPH",
+    "derniereDeclaration": "2020-02-14",
+    "relation": "director"
+   },
+   {
+    "cik": "0000901999",
+    "emetteurCik": "0001341439",
+    "emetteur": "ORACLE CORP",
+    "nomSEC": "ELLISON LAWRENCE JOSEPH",
+    "derniereDeclaration": "2026-10-15",
+    "relation": "director, 10 percent owner, officer: Executive Chairman, other: Chief Technology Officer"
+   }
+  ],
+  "Jensen Huang": [
+   {
+    "cik": "0001197649",
+    "emetteurCik": "0001045810",
+    "emetteur": "NVIDIA CORP",
+    "nomSEC": "HUANG JEN HSUN",
+    "derniereDeclaration": "2026-11-22",
+    "relation": "director, officer: President and CEO"
+   }
+  ],
+  "Warren Buffett": [
+   {
+    "cik": "0000315090",
+    "emetteurCik": "0001067983",
+    "emetteur": "BERKSHIRE HATHAWAY INC",
+    "nomSEC": "BUFFETT WARREN E",
+    "derniereDeclaration": "2026-11-16",
+    "relation": "director, 10 percent owner"
+   }
+  ],
+  "Rob Walton & family": [
+   {
+    "cik": "0001219112",
+    "emetteurCik": "0000104169",
+    "emetteur": "Walmart Inc.",
+    "nomSEC": "WALTON S ROBSON",
+    "derniereDeclaration": "2024-12-18",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Jim Walton & family": [
+   {
+    "cik": "0001219106",
+    "emetteurCik": "0000104169",
+    "emetteur": "Walmart Inc.",
+    "nomSEC": "WALTON JIM C",
+    "derniereDeclaration": "2024-12-18",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Michael Dell": [
+   {
+    "cik": "0000908724",
+    "emetteurCik": "0001571996",
+    "emetteur": "Dell Technologies Inc.",
+    "nomSEC": "DELL MICHAEL S",
+    "derniereDeclaration": "2025-10-09",
+    "relation": "director, 10 percent owner, officer: Chief Executive Officer"
+   }
+  ],
+  "Alice Walton": [
+   {
+    "cik": "0001013440",
+    "emetteurCik": "0000104169",
+    "emetteur": "Walmart Inc.",
+    "nomSEC": "WALTON ALICE L",
+    "derniereDeclaration": "2024-12-18",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Steve Ballmer": [
+   {
+    "cik": "0000902015",
+    "emetteurCik": "0000789019",
+    "emetteur": "MICROSOFT CORP",
+    "nomSEC": "BALLMER STEVEN A",
+    "derniereDeclaration": "2014-08-19",
+    "relation": "director"
+   }
+  ],
+  "Bill Gates": [
+   {
+    "cik": "0000902012",
+    "emetteurCik": "0001067983",
+    "emetteur": "BERKSHIRE HATHAWAY INC",
+    "nomSEC": "GATES WILLIAM H III",
+    "derniereDeclaration": "2006-01-03",
+    "relation": "director"
+   },
+   {
+    "cik": "0000902012",
+    "emetteurCik": "0000789019",
+    "emetteur": "MICROSOFT CORP",
+    "nomSEC": "GATES WILLIAM H III",
+    "derniereDeclaration": "2017-06-30",
+    "relation": "director"
+   }
+  ],
+  "Thomas Peterffy": [
+   {
+    "cik": "0001391405",
+    "emetteurCik": "0001381197",
+    "emetteur": "Interactive Brokers Group, Inc.",
+    "nomSEC": "Peterffy Thomas",
+    "derniereDeclaration": "2025-02-20",
+    "relation": "director, officer: Chairman"
+   }
+  ],
+  "Stephen Schwarzman": [
+   {
+    "cik": "0001070844",
+    "emetteurCik": "0001393818",
+    "emetteur": "Blackstone Inc.",
+    "nomSEC": "SCHWARZMAN STEPHEN A",
+    "derniereDeclaration": "2023-08-24",
+    "relation": "director, officer: Chairman and CEO"
+   }
+  ],
+  "Miriam Adelson & family": [
+   {
+    "cik": "0001309416",
+    "emetteurCik": "0001300514",
+    "emetteur": "LAS VEGAS SANDS CORP",
+    "nomSEC": "Adelson Miriam",
+    "derniereDeclaration": "2026-08-31",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Eduardo Saverin": [
+   {
+    "cik": "0001550133",
+    "emetteurCik": "0001326801",
+    "emetteur": "Meta Platforms, Inc.",
+    "nomSEC": "Saverin Eduardo",
+    "derniereDeclaration": "2012-05-17",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Eric Schmidt": [
+   {
+    "cik": "0001242463",
+    "emetteurCik": "0001652044",
+    "emetteur": "Alphabet Inc.",
+    "nomSEC": "SCHMIDT ERIC E",
+    "derniereDeclaration": "2019-02-25",
+    "relation": "director"
+   }
+  ],
+  "Robert Pera": [
+   {
+    "cik": "0001532368",
+    "emetteurCik": "0001511737",
+    "emetteur": "Ubiquiti Inc.",
+    "nomSEC": "Pera Robert J",
+    "derniereDeclaration": "2017-08-28",
+    "relation": "director, 10 percent owner, officer: CHIEF EXECUTIVE OFFICER"
+   }
+  ],
+  "Phil Knight & family": [
+   {
+    "cik": "0000903855",
+    "emetteurCik": "0000320187",
+    "emetteur": "NIKE, Inc.",
+    "nomSEC": "KNIGHT PHILIP H",
+    "derniereDeclaration": "2026-02-11",
+    "relation": "other: Chairman Emeritus"
+   }
+  ],
+  "Henry Samueli": [
+   {
+    "cik": "0001201633",
+    "emetteurCik": "0001730168",
+    "emetteur": "Broadcom Inc.",
+    "nomSEC": "SAMUELI HENRY",
+    "derniereDeclaration": "2026-09-23",
+    "relation": "director"
+   }
+  ],
+  "Lyndal Stephens Greth & family": [
+   {
+    "cik": "0002021141",
+    "emetteurCik": "0001539838",
+    "emetteur": "Diamondback Energy, Inc.",
+    "nomSEC": "Greth Lyndal",
+    "derniereDeclaration": "2026-09-16",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Peter Thiel": [
+   {
+    "cik": "0001211060",
+    "emetteurCik": "0001326801",
+    "emetteur": "Meta Platforms, Inc.",
+    "nomSEC": "THIEL PETER",
+    "derniereDeclaration": "2022-05-15",
+    "relation": "director"
+   },
+   {
+    "cik": "0001211060",
+    "emetteurCik": "0001321655",
+    "emetteur": "Palantir Technologies Inc.",
+    "nomSEC": "THIEL PETER",
+    "derniereDeclaration": "2026-11-20",
+    "relation": "director"
+   }
+  ],
+  "Daniel Gilbert": [
+   {
+    "cik": "0001569007",
+    "emetteurCik": "0001805284",
+    "emetteur": "Rocket Companies, Inc.",
+    "nomSEC": "Gilbert Daniel B",
+    "derniereDeclaration": "2026-12-04",
+    "relation": "director, 10 percent owner"
+   }
+  ],
+  "Andreas von Bechtolsheim & family": [
+   {
+    "cik": "0001133206",
+    "emetteurCik": "0001596532",
+    "emetteur": "Arista Networks, Inc.",
+    "nomSEC": "BECHTOLSHEIM ANDREAS",
+    "derniereDeclaration": "2026-12-03",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Thomas Frist Jr & family": [
+   {
+    "cik": "0000900596",
+    "emetteurCik": "0000860730",
+    "emetteur": "HCA Healthcare, Inc.",
+    "nomSEC": "FRIST THOMAS F JR",
+    "derniereDeclaration": "2026-02-06",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Rupert Murdoch & family": [
+   {
+    "cik": "0001024835",
+    "emetteurCik": "0001754301",
+    "emetteur": "Fox Corp",
+    "nomSEC": "MURDOCH  KEITH  RUPERT",
+    "derniereDeclaration": "2026-08-15",
+    "relation": "other: Chairman Emeritus"
+   },
+   {
+    "cik": "0001024835",
+    "emetteurCik": "0001564708",
+    "emetteur": "NEWS CORP",
+    "nomSEC": "MURDOCH  KEITH  RUPERT",
+    "derniereDeclaration": "2026-08-15",
+    "relation": "other: Chairman Emeritus"
+   }
+  ],
+  "Ernest Garcia II": [
+   {
+    "cik": "0001017608",
+    "emetteurCik": "0001690820",
+    "emetteur": "CARVANA CO.",
+    "nomSEC": "GARCIA ERNEST C. II",
+    "derniereDeclaration": "2026-10-30",
+    "relation": "10 percent owner"
+   }
+  ],
+  "Brad Jacobs": [
+   {
+    "cik": "0001054518",
+    "emetteurCik": "0001166003",
+    "emetteur": "XPO, Inc.",
+    "nomSEC": "BRADLEY S JACOBS",
+    "derniereDeclaration": "2025-03-15",
+    "relation": "director, officer: Executive Chairman"
+   },
+   {
+    "cik": "0001054518",
+    "emetteurCik": "0001236275",
+    "emetteur": "QXO, Inc.",
+    "nomSEC": "BRADLEY S JACOBS",
+    "derniereDeclaration": "2026-01-15",
+    "relation": "director, 10 percent owner, officer: Chief Executive Officer"
+   }
+  ],
+  "Charles Ergen": [
+   {
+    "cik": "0000904548",
+    "emetteurCik": "0001415404",
+    "emetteur": "EchoStar CORP",
+    "nomSEC": "ERGEN CHARLES W",
+    "derniereDeclaration": "2026-07-29",
+    "relation": "director, 10 percent owner, officer: CHAIRMAN, PRES and CEO"
+   }
+  ],
+  "Adam Foroughi": [
+   {
+    "cik": "0001848395",
+    "emetteurCik": "0001751008",
+    "emetteur": "AppLovin Corp",
+    "nomSEC": "Foroughi Arash Adam",
+    "derniereDeclaration": "2026-11-20",
+    "relation": "director, 10 percent owner, officer: CEO"
+   }
+  ]
+ },
+ "amf": {
+  "Bernard Arnault & family": {
+   "emetteur": "LVMH",
+   "motifEmetteur": "\\blvmh\\b",
+   "noms": [
+    "arnault"
+   ]
+  },
+  "Francoise Bettencourt Meyers & family": {
+   "emetteur": "L'Oréal",
+   "motifEmetteur": "\\bl.?or[eé]al\\b",
+   "noms": [
+    "bettencourt",
+    "meyers"
+   ]
+  },
+  "François Pinault & family": {
+   "emetteur": "Kering",
+   "motifEmetteur": "\\bkering\\b",
+   "noms": [
+    "pinault"
+   ]
+  }
+ },
+ "methodeAMF": "Déclarations AMF sans identifiant de personne : rattachement seulement pour une fortune familiale (« & family » chez Forbes), quand le nom de famille figure dans le nom du déclarant ET que l'émetteur est le groupe de la famille.",
+ "emetteurs": {
+  "0001318605": "Tesla",
+  "0001652044": "Alphabet",
+  "0001018724": "Amazon",
+  "0001326801": "Meta Platforms",
+  "0001341439": "Oracle",
+  "0001045810": "Nvidia",
+  "0001067983": "Berkshire Hathaway",
+  "0000104169": "Walmart",
+  "0001571996": "Dell Technologies",
+  "0000789019": "Microsoft",
+  "0001381197": "Interactive Brokers",
+  "0001393818": "Blackstone",
+  "0001300514": "Las Vegas Sands",
+  "0001511737": "Ubiquiti",
+  "0000320187": "Nike",
+  "0001730168": "Broadcom",
+  "0001539838": "Diamondback Energy",
+  "0001321655": "Palantir Technologies",
+  "0001805284": "Rocket Companies",
+  "0001596532": "Arista Networks",
+  "0000860730": "HCA Healthcare",
+  "0001754301": "Fox Corporation",
+  "0001564708": "News Corp",
+  "0001690820": "Carvana",
+  "0001166003": "XPO",
+  "0001236275": "QXO",
+  "0001415404": "EchoStar",
+  "0001751008": "AppLovin"
+ },
+ "groupes": [
+  {
+   "nom": "Las Vegas Sands",
+   "cik": "0001300514",
+   "milliardaires": [
+    "Miriam Adelson & family"
+   ]
+  },
+  {
+   "nom": "Ubiquiti",
+   "cik": "0001511737",
+   "milliardaires": [
+    "Robert Pera"
+   ]
+  },
+  {
+   "nom": "Nike",
+   "cik": "0000320187",
+   "milliardaires": [
+    "Phil Knight & family"
+   ]
+  },
+  {
+   "nom": "Broadcom",
+   "cik": "0001730168",
+   "milliardaires": [
+    "Henry Samueli",
+    "Henry Nicholas III"
+   ]
+  },
+  {
+   "nom": "Diamondback Energy",
+   "cik": "0001539838",
+   "milliardaires": [
+    "Lyndal Stephens Greth & family"
+   ]
+  },
+  {
+   "nom": "Rocket Companies",
+   "cik": "0001805284",
+   "milliardaires": [
+    "Daniel Gilbert"
+   ]
+  },
+  {
+   "nom": "Arista Networks",
+   "cik": "0001596532",
+   "milliardaires": [
+    "Andreas von Bechtolsheim & family"
+   ]
+  },
+  {
+   "nom": "HCA Healthcare",
+   "cik": "0000860730",
+   "milliardaires": [
+    "Thomas Frist Jr & family"
+   ]
+  },
+  {
+   "nom": "Fox Corporation",
+   "cik": "0001754301",
+   "milliardaires": [
+    "Rupert Murdoch & family"
+   ]
+  },
+  {
+   "nom": "News Corp",
+   "cik": "0001564708",
+   "milliardaires": [
+    "Rupert Murdoch & family"
+   ]
+  },
+  {
+   "nom": "Carvana",
+   "cik": "0001690820",
+   "milliardaires": [
+    "Ernest Garcia II"
+   ]
+  },
+  {
+   "nom": "XPO",
+   "cik": "0001166003",
+   "milliardaires": [
+    "Brad Jacobs"
+   ]
+  },
+  {
+   "nom": "QXO",
+   "cik": "0001236275",
+   "milliardaires": [
+    "Brad Jacobs"
+   ]
+  },
+  {
+   "nom": "EchoStar",
+   "cik": "0001415404",
+   "milliardaires": [
+    "Charles Ergen"
+   ]
+  },
+  {
+   "nom": "AppLovin",
+   "cik": "0001751008",
+   "milliardaires": [
+    "Adam Foroughi"
+   ]
+  },
+  {
+   "nom": "Kering",
+   "pays": "FR",
+   "motif": "\\bkering\\b",
+   "milliardaires": [
+    "François Pinault & family"
+   ]
+  }
+ ],
+ "methodeGroupes": "Groupes : sociétés cotées du portefeuille suivi (config/portfolio.json), complétées des sociétés cotées associées à une fortune dans les fiches Actualites.fr (data/milliardaires-groupes.psv) ; QXO ajouté car la SEC y enregistre Brad Jacobs comme directeur général et actionnaire de plus de 10 % (page Ownership consultée le 9 décembre 2026)."
+}

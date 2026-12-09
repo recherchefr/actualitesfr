@@ -278,9 +278,85 @@ function radarOps(d) {
   return [...map(d.ventes, 'us'), ...map(d.achats, 'us'), ...map(fr.ventes, 'fr'), ...map(fr.achats, 'fr')];
 }
 
+// ---------------------------------------------------------------- élus américains et milliardaires (pages construites)
+const clerk = u => typeof u === 'string' && /^https:\/\/disclosures-clerk\.house\.gov\/public_disc\//.test(u);
+const nf = new Intl.NumberFormat('fr-FR');
+const fourchette = o => (typeof o.min !== 'number' ? 'montant non lu' : o.plus || typeof o.max !== 'number'
+  ? `plus de ${nf.format(o.min)} $` : `${nf.format(o.min)} à ${nf.format(o.max)} $`);
+// Nom court d'un titre pour la home (« NVIDIA Corporation - Common Stock » -> « NVIDIA ») ; la page Élus garde le nom déclaré.
+const NOMS_ACTIF = s => String(s || '').replace(/\s+-\s+.*$/, '').replace(/\s+(Class [A-Z]\s+)?(Common Stock|Ordinary Shares|Common Shares)\b.*$/i, '')
+  .replace(/,?\s+(Inc\.?|Incorporated|Corporation|Corp\.?|Company|plc|Ltd\.?)(\s.*)?$/i, '').trim();
+function eluItem(o) {
+  const li = el('li');
+  const head = el('span');
+  if (o.ticker) { head.appendChild(el('b', '', o.ticker)); head.appendChild(document.createTextNode(NOMS_ACTIF(o.actif))); }
+  else head.appendChild(el('b', '', o.actif));
+  li.appendChild(head);
+  li.appendChild(el('span', 'amt', fourchette(o)));
+  const qui = `${o.membre}${o.etat ? ' (' + o.etat + ')' : ''}${o.detenteur && o.detenteur !== 'l’élu' ? ', détenu par : ' + o.detenteur : ''}`;
+  const meta = el('span', 'meta', `${qui}, opération du ${jourCourt(o.date)}, déclarée le ${jourCourt(o.filingDate)}${o.tardive ? ', plus de 45 jours après' : ''} `);
+  if (clerk(o.url)) { const a = el('a', '', 'PDF'); a.href = o.url; a.rel = 'noopener'; meta.appendChild(a); }
+  li.appendChild(meta);
+  return li;
+}
+function drawElus(e) {
+  if (!e || !Array.isArray(e.achatsRecents) || !(e.achatsRecents.length + e.ventesRecents.length)) return;
+  const fill = (id, rows, vide) => { const ol = $(id); if (!ol) return; ol.textContent = ''; if (!rows.length) ol.appendChild(el('li', 'empty', vide)); rows.forEach(o => ol.appendChild(eluItem(o))); };
+  fill('el-achats', e.achatsRecents, 'Aucun achat dans les derniers rapports lus.');
+  fill('el-ventes', e.ventesRecents, 'Aucune vente dans les derniers rapports lus.');
+  if ($('el-n')) $('el-n').textContent = nf.format(e.achats + e.ventes);
+  if ($('el-tard')) $('el-tard').textContent = nf.format(e.rapportsTardifs || 0);
+  const t = $('el-titres');
+  if (t && Array.isArray(e.titres) && e.titres.length) {
+    t.textContent = '';
+    t.appendChild(el('span', 'muted', 'Les plus échangés : '));
+    t.appendChild(document.createTextNode(e.titres.slice(0, 4).map((x, i) => i === 0
+      ? `${x.ticker} (${x.acheteurs} élu${x.acheteurs > 1 ? 's' : ''} acheteur${x.acheteurs > 1 ? 's' : ''}, ${x.vendeurs} vendeur${x.vendeurs > 1 ? 's' : ''})`
+      : `${x.ticker} (${x.acheteurs} et ${x.vendeurs})`).join(', ')));
+  }
+  if ($('el-src') && e.generatedAt) $('el-src').textContent = `Rapports déposés par les membres de la Chambre des représentants (STOCK Act), montants par fourchette légale, ${e.jours} derniers jours. Mis à jour le ${jour(Date.parse(e.generatedAt))} à ${heure(Date.parse(e.generatedAt))}.`;
+}
+function drawMilliardaires(m) {
+  if (!m || !Array.isArray(m.declarations)) return;
+  const ol = $('mi-decl');
+  if (ol && m.declarations.length) {
+    ol.textContent = '';
+    for (const d of m.declarations.slice(0, 5)) {
+      const li = el('li');
+      const head = el('span');
+      const b = el('b', '', d.nom); head.appendChild(b);
+      if (d.rang) head.appendChild(document.createTextNode(`n° ${d.rang} Forbes`));
+      li.appendChild(head);
+      li.appendChild(el('span', 'amt', typeof d.valeur === 'number' ? money(d.valeur, d.devise) : typeof d.titres === 'number' ? nf.format(d.titres) + ' titres' : ''));
+      const quoi = `${d.nature}${d.societe ? ', ' + d.societe : ''}`;
+      const meta = el('span', 'meta', `${d.conjointe ? capital(d.conjointe) + ' : ' : ''}${quoi}${d.sens ? ' (' + d.sens + ')' : ''}, ${jourCourt(d.date)} `);
+      if (official(d.url)) { const a = el('a', '', 'SEC'); a.href = d.url; a.rel = 'noopener'; if (/amf/.test(d.url)) a.textContent = 'AMF'; meta.appendChild(a); }
+      li.appendChild(meta);
+      ol.appendChild(li);
+    }
+  }
+  const og = $('mi-groupes');
+  if (og && Array.isArray(m.groupes) && m.groupes.length) {
+    og.textContent = '';
+    for (const g of [...m.groupes].sort((a, b) => (b.venteMontants?.USD || b.venteMontants?.EUR || 0) - (a.venteMontants?.USD || a.venteMontants?.EUR || 0)).slice(0, 5)) {
+      const li = el('li');
+      const head = el('span'); const b = el('b');
+      if (g.slug) { const a = el('a', '', g.nom); a.href = 'societe/' + g.slug + '/'; b.appendChild(a); } else b.textContent = g.nom;
+      head.appendChild(b); li.appendChild(head);
+      const cur = g.venteMontants?.USD !== undefined ? 'USD' : 'EUR';
+      li.appendChild(el('span', 'amt', g.cessions ? money(g.venteMontants?.[cur], cur) : ''));
+      li.appendChild(el('span', 'meta', `${g.cessions} cession${g.cessions > 1 ? 's' : ''} déclarée${g.cessions > 1 ? 's' : ''}, ${g.achats ? g.achats + ' achat' + (g.achats > 1 ? 's' : '') : 'aucun achat'}`));
+      og.appendChild(li);
+    }
+  }
+  if ($('mi-src') && m.generatedAt) $('mi-src').textContent = `Ventes, achats et donations déclarés par les 200 premières fortunes du classement Forbes (${m.suivis} reliées à un déclarant officiel), et ce que vendent les dirigeants de leurs groupes. Mis à jour le ${jour(Date.parse(m.generatedAt))} à ${heure(Date.parse(m.generatedAt))}.`;
+}
+const capital = t => (t ? t[0].toUpperCase() + t.slice(1) : t);
+
 // ---------------------------------------------------------------- démarrage et rafraîchissement
 async function charger(premier) {
-  const [st, d, j, idx] = await Promise.all([donnee('status.json'), donnee('dirigeants.json'), donnee('journal.json'), pages ? pages : fetchJSON('societes/index.json')]);
+  const local = name => fetchJSON(name + '?t=' + Math.floor(Date.now() / 300_000));
+  const [st, d, j, idx, elus, mil] = await Promise.all([donnee('status.json'), donnee('dirigeants.json'), donnee('journal.json'), pages ? pages : fetchJSON('societes/index.json'), local('elus/index.json'), local('milliardaires/index.json')]);
   if (st) status = st;
   if (idx) pages = idx;
   if (d && Array.isArray(d.ventes)) {
@@ -292,6 +368,8 @@ async function charger(premier) {
     drawRadar(RADAR_SECOURS, Date.parse('2026-12-09T20:00:00Z'), false);
   }
   if (j) { if (premier || j.generatedAt !== charger.vu) { drawJournal(j); drawTicker(j); } charger.vu = j.generatedAt; }
+  drawElus(elus);
+  drawMilliardaires(mil);
   tick();
 }
 drawRadar([], Date.now(), false);

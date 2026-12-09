@@ -39,11 +39,15 @@ restent sur l'ancien site (dépôt verityWt/actualites-milliards) et ne sont pas
 ```
 lib/            moteur : net (client HTTP borné, liste blanche), parse (GDELT, SEC, GLEIF), xml, form4, edgar-index,
                 identity, signals, store, render (aussi utilisé par le navigateur), x, pipeline,
-                amf et pdf (déclarations AMF), edgar-current (flux SEC), pages (pages statiques et lettre du matin)
+                amf et pdf (déclarations AMF), edgar-current (flux SEC), congres et zip (élus de la Chambre, STOCK Act),
+                pages (sociétés, dirigeants, lettre du matin), elus, milliardaires, institution (pages légales et
+                méthode), gabarit (en-tête et pied de page communs), site (assemblage), marches, journal
 collect.mjs     collecte : node collect.mjs --state <dossier>
 core.mjs        compatibilité avec l'API du premier jet
-config/         portfolio.json (22 sociétés suivies), sources.json (sources et conditions)
-data/           forbes2026-top200.psv (classement Forbes 2026 repris des fiches)
+config/         portfolio.json (22 sociétés suivies), sources.json (sources et conditions), milliardaires.json
+                (CIK des fortunes vérifiés sur la SEC, règle familiale AMF, groupes cotés suivis)
+data/           forbes2026-top200.psv, milliardaires-groupes.psv (provenance dans data/LISEZMOI.md)
+fixtures/house/ rapports réels de la Chambre des représentants (provenance et SHA-256 dans le README)
 fixtures/sec/   documents EDGAR réels pour les tests (provenance et SHA-256 dans le README)
 test/           tests node:test
 site/           home (index.html), Radar (radar/), styles des pages générées (assets/) ; scripts/build.mjs construit
